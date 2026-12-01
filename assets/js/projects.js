@@ -199,17 +199,18 @@ window.PROJECTS = [
     slug: "sentimix",
     sx: true,
     title: "SENTIMIX",
-    kicker: "Experiencia inmersiva en Madrid",
+    kicker: "Diseño de servicios · CX · Estrategia de negocio",
     discipline: "Innovación",
     year: "",
-    tools: ["Modelo de negocio", "Web con maqueta 3D"],
+    tools: ["Value Proposition Canvas", "Customer Journey Map", "Business Model Canvas", "Viabilidad financiera"],
     summary:
-      "Un espacio para viajar a otro país con los cinco sentidos, pensado sobre todo para centros educativos. La edición de ejemplo es Japón.",
+      "Caso de estudio de un servicio educativo e inmersivo que acerca la cultura de otro país con los cinco sentidos. Proyecto académico en equipo, con Japón como primera edición conceptual.",
+    cardDesc: "Diseño de un servicio educativo e inmersivo: propuesta de valor, journeys, modelo de negocio y revisión de su viabilidad.",
     cover: "assets/img/sentimix-cover.webp",
     coverAlt: "Portada de la web de Sentimix con un templo japonés entre cerezos.",
-    demo: "demos/sentimix/index.html",
-    demoLabel: "Gira la maqueta 3D, cambia de estación y simula el precio para un grupo.",
-    role: "Proyecto académico",
+    tryAt: "sxSimulador",
+    tryLabel: "Probar el simulador",
+    role: "Diseño de servicios y estrategia de negocio",
     sections: [
       {
         h: "La propuesta",
@@ -240,7 +241,6 @@ window.PROJECTS = [
       ["assets/img/sentimix-sala-3.webp", "Recreación de la estación del olfato."],
       ["assets/img/sentimix-sala-5.webp", "Recreación de la estación del gusto."],
     ],
-    pending: ["Tu papel concreto en el equipo, la asignatura y el año."],
   },
   {
     slug: "emoi",
