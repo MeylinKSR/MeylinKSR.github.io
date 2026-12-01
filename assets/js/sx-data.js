@@ -61,7 +61,7 @@
     ],
 
     reto: {
-      lead: "SENTIMIX es la propuesta de un espacio en la Comunidad de Madrid que cada semestre se ambienta con la cultura de un país para recorrerla con los cinco sentidos. Japón fue el país elegido para conceptualizar la primera edición. El servicio partía de cuatro necesidades, planteadas como hipótesis de trabajo y no como hechos demostrados.",
+      lead: "Un espacio en Madrid que cada semestre recrea un país para recorrerlo con los cinco sentidos. Japón fue la primera edición. Partía de cuatro hipótesis:",
       items: [
         ["Motivación del alumnado", "Las clases basadas en diapositivas y apuntes cuestan de seguir, sobre todo en asignaturas densas como Geografía e Historia."],
         ["Cultura más dinámica", "Al profesorado le faltan salidas que unan entretenimiento y aprendizaje, y recursos interactivos para mantener el interés."],
@@ -72,7 +72,7 @@
     },
 
     me: {
-      lead: "Mi trabajo se centró en el diseño conceptual y estratégico del servicio, en la planificación empresarial y en la coordinación del equipo.",
+      lead: "Estrategia, diseño del servicio, negocio y coordinación.",
       areas: [
         ["Estrategia", "Concepto del servicio, misión, visión y valores, público objetivo y objetivos SMART."],
         ["Diseño del servicio", "Diagramas de persona, propuesta de valor, generación y priorización de ideas y Customer Journey Maps."],
@@ -105,14 +105,14 @@
     },
 
     cu: {
-      lead: "Una de las decisiones estratégicas del proyecto fue separar a quien contrata el servicio de quien lo vive: el profesorado y la dirección de los centros como clientes, y el alumnado de 12 a 18 años como usuario final. Cada uno necesita cosas distintas, y el servicio tiene que responder a los dos.",
+      lead: "El centro educativo contrata; el alumnado de 12 a 18 años vive la experiencia. El servicio tiene que responder a los dos.",
       client: ["Profesor o responsable del centro educativo", ["Organizar actividades con valor pedagógico", "Motivar a los estudiantes", "Facilitar la planificación de excursiones", "Contar con apoyo durante la experiencia"]],
       user: ["Estudiante de Secundaria o Bachillerato", ["Aprender de forma dinámica", "Disfrutar de actividades interactivas", "Compartir experiencias con sus compañeros", "Romper con la rutina académica"]],
       consequence: "El profesor carga con todo el pre-servicio: busca, reserva y coordina. Durante la visita, el alumnado es el usuario principal, aunque los dos participan. Al final, ambos opinan, pero solo el profesorado puede evaluar si se cumplieron los objetivos pedagógicos.",
     },
 
     personas: {
-      note: "Personas conceptuales creadas durante el proceso de diseño, no clientes reales ni personas entrevistadas.",
+      note: "Personas conceptuales, no clientes reales ni entrevistados.",
       list: [
         { name: "Juan", tag: "Cliente", role: "Profesor de Geografía e Historia · cliente",
           bio: "Quiere que sus alumnos se interesen por otras culturas y por su asignatura.",
@@ -130,7 +130,7 @@
     },
 
     vpc: {
-      lead: "El Value Proposition Canvas se trabajó con dos segmentos primarios, alumnado y profesorado, y uno secundario, grupos de jóvenes adultos. Selecciona un elemento para ver con qué necesidad se relaciona.",
+      lead: "Inmersión en grupo, sin pantallas ni gafas que aíslen. Pulsa un elemento para ver con qué necesidad encaja.",
       profile: "alumnado, profesorado y grupos",
       hint: "Las relaciones entre bloques son una síntesis a partir del texto de la memoria.",
       jobs: [
@@ -175,7 +175,7 @@
     },
 
     process: {
-      lead: "Un proceso de Design Thinking que va de las necesidades al modelo de negocio. En cada fase se indica si participé o si la desarrolló el resto del equipo.",
+      lead: "Design Thinking en siete fases, de las necesidades al modelo de negocio.",
       steps: [
         { t: "Comprensión de las necesidades", d: "Perspectivas por extremos con tres lentes: motivación (curioso o apático), discapacidad física y edad.", tools: ["Perspectivas por extremos", "Observación"], who: "equipo" },
         { t: "Perfiles e insights", d: "Diagramas de persona y un insight por perfil con la fórmula «necesita… porque…».", tools: ["Diagramas de persona", "Insights"], who: "yo" },
@@ -185,22 +185,22 @@
         { t: "Modelo de negocio", d: "Canvas y proyección de ingresos y gastos de 2025 a 2030.", tools: ["Business Model Canvas", "Plan financiero"], who: "yo" },
         { t: "Prototipado y evaluación", d: "Servicio mínimo viable de cinco salas, plano, maquetas 2D y 3D y una web en Canva.", tools: ["Service Blueprint", "Prototipo", "Interacción constructiva"], who: "equipo" },
       ],
-      note: "La memoria describe una observación participante en una sala piloto ambientada en Japón, con 15 estudiantes de 12 a 17 años y su profesor. La documentación no permite confirmar que llegara a realizarse, así que aquí no se presenta como investigación validada.",
+      note: "La memoria plantea una observación en una sala piloto, pero no consta que llegara a realizarse.",
     },
 
     matrix: {
-      lead: "Las ideas de la fase de divergencia se puntuaron de 1 a 5 según lo fáciles que serían de implantar y el valor que aportarían al perfil para el que se pensaron.",
+      lead: "Cada idea, puntuada de 1 a 5 por el equipo. Pulsa un punto para ver el detalle.",
       items: items,
       reading: [
         ["Lo primero: personal de apoyo y descansos interactivos", "Las dos propuestas con valor máximo que además son de las más fáciles de poner en marcha. El personal de apoyo es la única con la máxima puntuación en ambos ejes, y el recorrido del profesor se diseñó a partir de ella."],
         ["La apuesta difícil: instalaciones adaptadas", "Tiene el valor máximo, pero también una de las facilidades más bajas. No se descarta: es una inversión que hay que planificar, no una mejora rápida."],
       ],
-      note: "Las puntuaciones son valoraciones del equipo durante el ejercicio académico, no resultados de una medición real con usuarios ni de un estudio de mercado.",
+      note: "Puntuaciones del equipo, no medidas con usuarios.",
     },
 
     cjm: {
-      lead: "Dos mapas para el mismo servicio. El del profesor parte de la idea de «apoyo»: siempre le acompaña personal de SENTIMIX. El del alumnado se diseñó pensando sobre todo en el estudiante apático, porque si él no conecta, empeora la experiencia del grupo.",
-      note: "Contenido de los dos Customer Journey Maps originales de la memoria. Las emociones se recogen tal como se describieron, sin puntuaciones.",
+      lead: "El profesor busca apoyo; el alumnado, sobre todo el apático, necesita engancharse.",
+      note: "Contenido de los mapas originales; emociones tal como se describieron, sin puntuar.",
       rows: [["act", "Acciones"], ["touch", "Puntos de contacto"], ["emo", "Emociones"], ["pain", "Puntos problemáticos"], ["opp", "Oportunidades de mejora"]],
       maps: [
         { tab: "Profesor", who: "Cliente: profesor que organiza la visita.", img: [IMG + "cjm-profesor.webp", "Customer Journey Map original del profesor"],
@@ -222,8 +222,8 @@
     },
 
     senses: {
-      lead: "El servicio mínimo viable es un local de cinco salas, una por sentido, recorridas en orden. El plano original organiza el espacio en torno a la recepción; selecciona un sentido o una zona del plano.",
-      note: "Las fotografías son recreaciones visuales de la edición de Japón hechas para el portfolio a partir de la descripción de la memoria. No forman parte del material original del proyecto.",
+      lead: "Cinco salas, una por sentido. Elige un sentido o una zona del plano.",
+      note: "Fotos recreadas para el portfolio a partir de la memoria, no material original.",
       plan: { img: IMG + "plano.webp", alt: "Plano original del local con las zonas de oído, olfato, vista, tacto, gusto, recepción y almacén." },
       list: [
         { n: "Vista", kanji: "視", zone: [3.6, 46.9, 37.4, 27.3], img: IMG + "sala-vista.webp", alt: "Asientos de tren frente a una proyección de un lago y una montaña nevada.", t: "Japón desde la ventanilla de un tren",
@@ -242,11 +242,11 @@
           d: "La última sala ofrece pequeñas degustaciones de productos típicos de la región.",
           jp: "En la edición de Japón, sushi y té verde." },
       ],
-      gap: "La memoria no es del todo coherente con el espacio: el servicio mínimo describe cinco salas, mientras que la maqueta habla de una nave de unos 218 m² con cuatro salas equipadas con pantallas, recepción, tienda, baño, almacén y despacho.",
+      gap: "La memoria describe cinco salas; la maqueta muestra cuatro.",
     },
 
     bmc: {
-      lead: "El Canvas traslada la propuesta de valor a un modelo de negocio. Los centros educativos son a la vez segmento principal y socio clave, y la tecnología es un medio para la experiencia en grupo, no el producto.",
+      lead: "Los centros educativos son a la vez el cliente principal y el socio clave.",
       blocks: [
         ["kp", "Socios clave", ["Centros de Secundaria y Bachillerato", "Proveedores de tecnología inmersiva", "Instituciones culturales que garanticen la autenticidad"]],
         ["ka", "Actividades clave", ["Mantenimiento del espacio multisensorial", "Diseño y actualización de las experiencias temáticas", "Marketing digital y en medios físicos", "Organización de eventos educativos y culturales"]],
@@ -263,7 +263,7 @@
 
     /* ---------- Plan financiero: cifras de las tablas 1 a 5 de la memoria (euros) ---------- */
     fin: {
-      lead: "El plan proyecta ingresos y gastos de 2025 a 2030. Aquí se reconstruye a partir de las tablas originales, se comprueban las sumas y se separa lo que es negocio de lo que es financiación. Son estimaciones académicas, no resultados.",
+      lead: "Plan a seis años reconstruido desde las tablas de la memoria. Estimaciones académicas, no resultados.",
       years: [2025, 2026, 2027, 2028, 2029, 2030],
       income: [
         ["Entradas de centros educativos", [180000, 180000, 225000, 270000, 270000, 270000]],
@@ -298,15 +298,15 @@
         ["El «impuesto del 21 %» se calcula sobre los ingresos", "Equivale al 21 % de los ingresos de cada año (por ejemplo, 0,21 × 287.000 € = 60.270 €). Mezcla IVA e impuesto sobre beneficios: el IVA se repercute en el precio y no depende de tener beneficio, y el impuesto sobre sociedades se calcula sobre el beneficio. Además, el texto dice que no se pagan impuestos por las pérdidas de 2025, pero en 2026 y 2027 se pagan aunque también hay pérdidas."],
         ["La inversión inicial se imputa entera al primer año", "Los equipos (50.000 €) y el acondicionamiento (25.000 €) son una inversión que se usa varios años. Cargarla toda en 2025 empeora ese año y mejora los siguientes. Por otro lado, el texto cuenta el alquiler entre los «costes iniciales», aunque es un gasto recurrente."],
         ["El «ROI» no es un retorno de la inversión", "Se calcula como (ingresos − gastos) ÷ gastos de cada año: 2025 da (287.000 − 382.000) ÷ 382.000 = −24,87 %. Mide el margen sobre los costes anuales, no cuánto devuelve lo invertido."],
-        ["Eventos privados", "El texto habla de una sesión diaria de 25 personas a 15 €, lo que serían 375 € al día, pero estima 1.000 € al mes. Las cifras encajan con 12 eventos al año de unos 1.000 € (15 a partir de 2027), como dice el análisis del ROI."],
-        ["Cobros y pagos sin calendario", "Las tablas de cobros y pagos repiten los ingresos y gastos del segundo año sin desfases temporales. No hay un plan de tesorería mes a mes."],
+        ["Los eventos privados no cuadran con su descripción", "El texto habla de una sesión diaria de 25 personas a 15 €, lo que serían 375 € al día, pero estima 1.000 € al mes. Las cifras encajan con 12 eventos al año de unos 1.000 € (15 a partir de 2027), como dice el análisis del ROI."],
+        ["Cobros y pagos sin calendario de tesorería", "Las tablas de cobros y pagos repiten los ingresos y gastos del segundo año sin desfases temporales. No hay un plan de tesorería mes a mes."],
         ["Realidad virtual frente a la propuesta de valor", "La propuesta de valor se diferencia por no aislar al visitante detrás de unas gafas de realidad virtual, pero el presupuesto incluye «equipos de realidad virtual y proyectores»."],
       ],
       assumptions: "Hipótesis implícitas de la memoria: 25 personas por sesión, 100 % de ocupación y 20 días de apertura al mes (240 al año). Con ellas, 3 sesiones diarias para centros a 10 € dan 180.000 € y 1 sesión de público general a 15 € da 90.000 €. Todas las sumas de las tablas cuadran.",
     },
 
     sim: {
-      lead: "Una herramienta añadida para el portfolio, no parte del plan original. Parte de las hipótesis de la memoria y permite ver qué pasa si cambian el precio, las sesiones, la ocupación o los costes.",
+      lead: "Añadido para el portfolio, con las hipótesis de la memoria. Mueve la ocupación y mira qué pasa.",
       cap: 25,
       vars: [
         { k: "pc", l: "Precio para centros educativos", u: "€", min: 5, max: 20, step: 0.5, base: 10 },
@@ -325,9 +325,9 @@
         { n: "2028–2029", v: { pc: 15, pp: 20, sc: 3, sp: 1, oc: 100, dd: 240, cf: 266000, cv: 0 }, ex: 20000 },
         { n: "2030", v: { pc: 15, pp: 20, sc: 3, sp: 2, oc: 100, dd: 240, cf: 266000, cv: 0 }, ex: 20000 },
       ],
-      insight: "Con los precios y costes de 2026, el resultado operativo solo es positivo por encima de una ocupación media del 92 %. La memoria supone el 100 % todos los días: cualquier sesión a medio llenar lleva el modelo a pérdidas antes incluso de contar la inversión y el préstamo. Es la hipótesis que más convendría validar.",
+      insight: "Con los precios de 2026, el negocio solo cubre costes por encima del 92 % de ocupación. La memoria supone el 100 % todos los días: es la hipótesis que más convendría validar.",
       method: "Visitantes = 25 × ocupación × días × (sesiones de centros + sesiones de público). Ingresos = visitantes de cada tipo × su precio + eventos privados y recuerdos (17.000 € en el escenario base y 20.000 € desde 2027, según la memoria). Resultado operativo = ingresos − costes fijos − coste variable × visitantes. No incluye la inversión inicial, la devolución del préstamo ni impuestos. El punto de equilibrio es la ocupación media con la que el resultado operativo es cero manteniendo las sesiones y los precios elegidos.",
-      note: "Simulador desarrollado para el portfolio. Los escenarios reproducen los precios, sesiones y costes que la memoria prevé para cada año; no se añaden escenarios optimistas ni pesimistas sin una base en el documento.",
+      note: "Los escenarios reproducen lo que la memoria prevé para cada año.",
     },
 
     blueprint: {
@@ -343,7 +343,7 @@
       img: [IMG + "blueprint.webp", "Service Blueprint original de SENTIMIX"],
     },
     team: {
-      lead: "Dos entregables colectivos que desarrollaron otras integrantes del equipo: el Service Blueprint, que ordena lo que ocurre delante y detrás del servicio, y el prototipo, una representación conceptual de las instalaciones y de la experiencia.",
+      lead: "Dos entregables que hicieron otras integrantes del equipo.",
     },
     prototype: {
       imgs: [[IMG + "plano.webp", "Plano original del local por zonas"], [IMG + "maqueta-2d.webp", "Maqueta 2D original vista desde arriba"], [IMG + "maqueta-3d.webp", "Maqueta 3D original del local"]],
@@ -352,11 +352,11 @@
     video: {
       id: "H6wP5QQO0a8",
       poster: IMG + "maqueta-3d.webp",
-      text: "El equipo desarrolló una representación conceptual de las instalaciones y de la experiencia multisensorial: un plano, maquetas 2D y 3D, un vídeo con la perspectiva del visitante y una web en Canva con entradas y precios. Sirven para comunicar la idea; no es una instalación construida ni un espacio en funcionamiento.",
+      text: "Plano, maquetas 2D y 3D y un vídeo desde el punto de vista del visitante. Representan la idea; no es un espacio construido.",
     },
 
     close: {
-      lead: "SENTIMIX es una propuesta académica, no un negocio en marcha. Lo que deja es un método: pasar de una idea a un servicio estructurado, con sus usuarios, su propuesta de valor, su modelo de negocio y sus números.",
+      lead: "Una propuesta académica, no un negocio en marcha. Lo que deja es un método.",
       skills: [
         ["Entender perfiles distintos", "Necesidades de profesorado y alumnado, trabajadas con personas conceptuales."],
         ["Separar cliente y usuario", "Diseñar para quien contrata y para quien vive la experiencia a la vez."],
@@ -368,15 +368,15 @@
         ["De idea a propuesta", "Transformar un concepto inicial en un servicio estructurado."],
       ],
       limits: [
-        "Las necesidades de partida son hipótesis: no se validaron con centros educativos reales.",
-        "Las personas son perfiles conceptuales y las puntuaciones de la matriz reflejan el criterio del equipo.",
-        "No consta que la observación en la sala piloto se realizara, y la evaluación del prototipo se basa en siete comentarios informales.",
-        "El plan financiero mezcla financiación, impuestos e inversión con los gastos del negocio y supone siempre aforo completo.",
+        "Necesidades no validadas con centros reales.",
+        "Personas conceptuales y puntuaciones del equipo.",
+        "Prototipo evaluado con siete comentarios informales.",
+        "Plan financiero con aforo completo y financiación mezclada con negocio.",
       ],
       next: [
-        "Entrevistas con profesorado y equipos directivos para contrastar las necesidades, el valor pedagógico y el precio de 10 € por alumno.",
-        "Una prueba de una sala con un grupo real para observar si el aprendizaje en grupo funciona y cómo responde el estudiante apático.",
-        "Rehacer el plan con presupuestos reales de local y personal, ocupación por debajo del 100 %, amortización de la inversión y un plan de tesorería.",
+        "Entrevistas con profesorado sobre valor pedagógico y precio.",
+        "Piloto de una sala con un grupo real.",
+        "Plan con presupuestos reales, ocupación realista y tesorería.",
       ],
     },
   };

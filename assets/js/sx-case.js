@@ -53,7 +53,7 @@
   function reto() {
     var R = D.reto;
     return sec("sxReto", "", '<div class="sx-reto"><div>' + head("sxReto", "El reto", R.lead) +
-      '<ol class="sx-hyp">' + R.items.map(function (h) { return "<li><b>" + esc(h[0]) + "</b><span>" + esc(h[1]) + "</span></li>"; }).join("") + "</ol></div>" +
+      '<ol class="sx-hyp">' + R.items.map(function (h) { return "<li><b>" + esc(h[0]) + "</b></li>"; }).join("") + "</ol></div>" +
       '<blockquote class="sx-q"><p class="sx-q__k">Pregunta de diseño</p><p class="sx-q__t">' + esc(R.question) + "</p></blockquote></div>");
   }
 
@@ -87,7 +87,7 @@
       '<div class="sx-cu__col"><p class="sx-cu__k">Cliente</p><h3>' + esc(U.client[0]) + "</h3><ul>" + li(U.client[1]) + "</ul></div>" +
       '<div class="sx-cu__mid" aria-hidden="true"><span>contrata</span><i></i><span>vive</span></div>' +
       '<div class="sx-cu__col"><p class="sx-cu__k">Usuario final</p><h3>' + esc(U.user[0]) + "</h3><ul>" + li(U.user[1]) + "</ul></div>" +
-      "</div>" + (U.consequence ? '<p class="sx-cu__so">' + esc(U.consequence) + "</p>" : "") + sel);
+      "</div>" + sel);
   }
 
   /* ---------- Propuesta de valor ---------- */
@@ -104,8 +104,7 @@
       '<div class="vpc__fit" aria-hidden="true"></div>' +
       '<div class="vpc__prof"><p class="vpc__t">Perfil del cliente · ' + esc(V.profile) + "</p>" + col("jobs", "Trabajos del cliente", "cj") + col("pains", "Frustraciones", "pa") + col("gains", "Alegrías", "ga") + "</div>" +
       "</div>" +
-      '<p class="vpc__hint" id="sxVpcHint" aria-live="polite">' + esc(V.hint) + "</p>" +
-      '<p class="sx-pull">' + esc(V.diff) + "</p>");
+      '<p class="vpc__hint" id="sxVpcHint" aria-live="polite">' + esc(V.hint) + "</p>");
   }
 
   /* ---------- Proceso ---------- */
@@ -113,9 +112,9 @@
     var P = D.process;
     return sec("sxProceso", "paper", head("sxProceso", "Proceso de diseño del servicio", P.lead) +
       '<ol class="sx-proc">' + P.steps.map(function (s, i) {
-        return '<li class="sx-proc__s' + (s.who === "yo" ? " is-me" : "") + '"><span class="sx-proc__n">' + (i + 1) + '</span><div><h3>' + esc(s.t) + "</h3><p>" + esc(s.d) + "</p>" +
-          (s.tools && s.tools.length ? '<p class="sx-proc__tools">' + s.tools.map(esc).join(" · ") + "</p>" : "") + who(s.who) + "</div></li>";
+        return '<li class="sx-proc__s' + (s.who === "yo" ? " is-me" : "") + '"><span class="sx-proc__n">' + (i + 1) + '</span><div><h3>' + esc(s.t) + "</h3>" + who(s.who) + "</div></li>";
       }).join("") + "</ol>" +
+      more("Qué se hizo en cada fase", '<ol class="sx-plain sx-plain--n">' + P.steps.map(function (s) { return "<li><b>" + esc(s.t) + ".</b> " + esc(s.d) + (s.tools && s.tools.length ? ' <span class="sx-proc__tools">' + s.tools.map(esc).join(" · ") + "</span>" : "") + "</li>"; }).join("") + "</ol>") +
       (P.note ? '<p class="sx-note">' + esc(P.note) + "</p>" : ""));
   }
 
@@ -138,7 +137,7 @@
       '<p class="pm__key"><span class="pm__dot is-top" aria-hidden="true"></span> Valor ≥ 4 y facilidad ≥ 3 <span class="pm__dot" aria-hidden="true"></span> Resto de propuestas</p>' +
       '<div class="pm__detail" id="sxPmD" aria-live="polite"></div></div>' +
       "</div>" +
-      '<div class="sx-two">' + M.reading.map(function (r) { return '<div><h3 class="sx-h3">' + esc(r[0]) + '</h3><p class="sx-p">' + esc(r[1]) + "</p></div>"; }).join("") + "</div>" +
+      more("Cómo leer la matriz", '<div class="sx-two">' + M.reading.map(function (r) { return '<div><h3 class="sx-h3">' + esc(r[0]) + '</h3><p class="sx-p">' + esc(r[1]) + "</p></div>"; }).join("") + "</div>") +
       '<p class="sx-note">' + esc(M.note) + "</p>");
   }
 
@@ -152,7 +151,7 @@
       '<p class="sx-note">' + esc(J.note) + ' <span id="sxCjmImg"></span></p>');
   }
   function cjmPanel(m) {
-    var R = D.cjm.rows;
+    var R = D.cjm.rows.filter(function (r) { return r[0] !== "act"; });
     return '<p class="cjm2__who">' + esc(m.who) + "</p>" +
       '<ol class="cjm2">' + m.stages.map(function (s, i) {
         return '<li class="cjm2__st"><h3><span>' + (i + 1) + "</span>" + esc(s.t) + "</h3><dl>" +
@@ -173,15 +172,14 @@
       S.list.map(function (s, i) { var z = s.zone; return '<button type="button" class="sen__z" data-s="' + i + '" style="left:' + z[0] + "%;top:" + z[1] + "%;width:" + z[2] + "%;height:" + z[3] + '%" aria-label="Zona de ' + esc(s.n.toLowerCase()) + ' en el plano" tabindex="-1"></button>'; }).join("") +
       "</div><figcaption>Plano original del proyecto. Pulsa una zona.</figcaption></figure>" +
       "</div></div>" +
-      '<p class="sx-note sx-note--light">' + esc(S.gap) + "</p>" +
-      '<p class="sx-note sx-note--light">' + esc(S.note) + "</p>");
+      '<p class="sx-note sx-note--light">' + esc(S.note) + " " + esc(S.gap) + "</p>");
   }
 
   /* ---------- Modelo de negocio ---------- */
   function bmc() {
     var B = D.bmc; if (!B) return "";
     return sec("sxNegocio", "", head("sxNegocio", "Modelo de negocio", B.lead) +
-      '<div class="sbmc">' + B.blocks.map(function (b) { return '<section class="sbmc__b sbmc__b--' + b[0] + '"><h3>' + esc(b[1]) + "</h3><ul>" + li(b[2]) + "</ul></section>"; }).join("") + "</div>" +
+      '<div class="sbmc">' + B.blocks.map(function (b) { return '<section class="sbmc__b sbmc__b--' + b[0] + '"><h3>' + esc(b[1]) + "</h3><ul>" + li(b[2].slice(0, 3)) + "</ul></section>"; }).join("") + "</div>" +
       '<p class="sx-note">Síntesis del Canvas original. ' + zoomBtn(B.img, "Ver el Canvas original") + "</p>");
   }
 
@@ -273,28 +271,30 @@
     ];
     var sh = Y.map(function (_, i) { return F.income[0][1][i] / F.incomeTotal[i] * 100; });
     var costRows = F.costs.filter(function (c) { return c[1] === "op"; }).map(function (c) { return [c[0], c[3][i26], c[2]]; }).sort(function (a, b) { return b[1] - a[1]; });
-    return sec("sxViabilidad", "paper", head("sxViabilidad", "Viabilidad económica", F.lead) +
-      '<dl class="fx-kpis">' + kpis.map(function (k) { return "<div><dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "<small>" + esc(k[2]) + "</small></dd></div>"; }).join("") + "</dl>" +
+    var charts =
       '<div class="fx-grid">' +
       '<div class="fx-chart" data-chart><h3>Ingresos y gastos por año</h3><p>Ingresos comerciales frente a todos los gastos de la memoria.</p>' +
       chart({ cats: Y, series: [{ n: "Ingresos", c: C[0], v: F.incomeTotal }, { n: "Gastos", c: C[1], v: F.costTotal }], label: "Ingresos y gastos de 2025 a 2030", step: 100000 }) + "</div>" +
-      '<div class="fx-chart" data-chart><h3>Ingresos por actividad</h3><p>Los centros educativos aportan entre el ' + num(Math.floor(Math.min.apply(null, sh))) + " % y el " + num(Math.ceil(Math.max.apply(null, sh))) + ' % de los ingresos según el año.</p>' +
+      '<div class="fx-chart" data-chart><h3>Ingresos por actividad</h3><p>Los centros educativos aportan entre el ' + num(Math.floor(Math.min.apply(null, sh))) + " % y el " + num(Math.ceil(Math.max.apply(null, sh))) + ' % de los ingresos.</p>' +
       chart({ cats: Y, stack: true, series: F.income.map(function (r, k) { return { n: r[0], c: C[k], v: r[1] }; }), label: "Ingresos por actividad de 2025 a 2030", step: 100000 }) + "</div>" +
+      '<div class="fx-chart" data-chart><h3>Qué hay dentro de los gastos</h3><p>Cuatro naturalezas distintas mezcladas.</p>' +
+      chart({ cats: Y, stack: true, series: [{ n: "Operativos", c: C[0], v: K.op }, { n: "Inversión inicial", c: C[3], v: K.inv }, { n: "«Impuestos» del 21 %", c: C[1], v: K.tax }, { n: "Devolución del préstamo", c: C[2], v: K.fin }], label: "Gastos por naturaleza de 2025 a 2030", step: 100000, h: 380 }) + "</div>" +
+      '<div class="fx-chart" data-chart><h3>Principales costes operativos</h3><p>Año 2026. Total: ' + eur(K.op[i26]) + ".</p>" + hbars(costRows, C[0], "Costes operativos de 2026") + "</div>" +
       "</div>" +
+      '<div class="fx-roi"><div><h3 class="sx-h3">El «ROI» de la memoria</h3><p class="sx-p">Se calcula como (ingresos − gastos) ÷ gastos. ' + (check ? "Recalculado, coincide en los seis años." : "Recalculado, hay diferencias.") + " Es un margen sobre costes, no el retorno de una inversión.</p></div>" +
+      '<ol class="fx-roi__y">' + Y.map(function (y, i) { return '<li class="' + (F.roi[i] < 0 ? "is-neg" : "") + '"><b>' + y + "</b><span>" + num(F.roi[i], 2) + " %</span></li>"; }).join("") + "</ol></div>" +
+      '<h3 class="sx-h3 sx-h3--sp">Las incoherencias, una a una</h3><p class="sx-p">' + esc(F.assumptions) + "</p>" +
+      '<ol class="fx-issues">' + F.issues.map(function (x) { return "<li><b>" + esc(x[0]) + ".</b> " + esc(x[1]) + "</li>"; }).join("") + "</ol>" +
+      '<h3 class="sx-h3 sx-h3--sp">Tabla completa 2025–2030</h3>' + table(F);
+    return sec("sxViabilidad", "paper", head("sxViabilidad", "Viabilidad económica", F.lead) +
+      '<dl class="fx-kpis">' + kpis.map(function (k) { return "<div><dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "<small>" + esc(k[2]) + "</small></dd></div>"; }).join("") + "</dl>" +
       '<div class="fx-chart fx-chart--wide" data-chart id="sxRes"><div class="fx-chart__h"><div><h3>Resultado previsto</h3><p id="sxResP"></p></div>' +
       '<div class="sx-seg sx-seg--sm" role="group" aria-label="Cómo calcular el resultado"><button type="button" aria-pressed="true" data-r="m">Según la memoria</button><button type="button" aria-pressed="false" data-r="o">Solo operativo</button></div></div>' +
       '<div id="sxResC"></div></div>' +
-      '<div class="fx-grid">' +
-      '<div class="fx-chart" data-chart><h3>Qué hay dentro de los gastos</h3><p>Los gastos de la memoria mezclan cuatro naturalezas distintas.</p>' +
-      chart({ cats: Y, stack: true, series: [{ n: "Operativos", c: C[0], v: K.op }, { n: "Inversión inicial", c: C[3], v: K.inv }, { n: "«Impuestos» del 21 %", c: C[1], v: K.tax }, { n: "Devolución del préstamo", c: C[2], v: K.fin }], label: "Gastos por naturaleza de 2025 a 2030", step: 100000, h: 380 }) + "</div>" +
-      '<div class="fx-chart" data-chart><h3>Principales costes operativos</h3><p>Año 2026, el primero sin inversión inicial. Total: ' + eur(K.op[i26]) + ".</p>" + hbars(costRows, C[0], "Costes operativos de 2026") + "</div>" +
-      "</div>" +
-      '<div class="fx-roi"><div><h3 class="sx-h3">El «ROI» de la memoria</h3><p class="sx-p">La memoria calcula cada año (ingresos − gastos) ÷ gastos. ' + (check ? "Recalculado con las tablas, coincide en los seis años." : "Recalculado con las tablas, hay diferencias.") + " Es un margen sobre los costes del año, no el retorno de una inversión: no compara el beneficio con lo invertido ni tiene en cuenta cuándo se recupera.</p></div>" +
-      '<ol class="fx-roi__y">' + Y.map(function (y, i) { return '<li class="' + (F.roi[i] < 0 ? "is-neg" : "") + '"><b>' + y + "</b><span>" + num(F.roi[i], 2) + " %</span></li>"; }).join("") + "</ol></div>" +
-      '<h3 class="sx-h3 sx-h3--sp">Lo que revela revisar las cifras</h3><p class="sx-p">' + esc(F.assumptions) + "</p>" +
-      '<ol class="fx-issues">' + F.issues.map(function (x) { return "<li><b>" + esc(x[0]) + ".</b> " + esc(x[1]) + "</li>"; }).join("") + "</ol>" +
-      more("Ver la tabla completa 2025–2030", table(F)) +
-      '<p class="sx-note">Todas las cifras proceden de las tablas 1 a 5 de la memoria. Los totales, el resultado, el acumulado y la vista «solo operativo» son cálculos propios a partir de ellas. Son estimaciones académicas, no resultados financieros reales.</p>');
+      '<div class="fx-flags"><h3 class="sx-h3">' + F.issues.length + ' incoherencias detectadas al revisar las cifras</h3>' +
+      '<ol>' + F.issues.map(function (x) { return "<li>" + esc(x[0]) + "</li>"; }).join("") + "</ol></div>" +
+      more("Ver el análisis completo: gráficos, ROI y tabla", charts) +
+      '<p class="sx-note">Cifras de las tablas 1 a 5 de la memoria; totales, acumulado y vista «solo operativo» son cálculos propios.</p>');
   }
 
   /* ---------- Simulador ---------- */
@@ -306,8 +306,8 @@
       '<div class="vsim__act" role="group" aria-label="Escenarios de la memoria"><span class="vsim__k">Escenarios de la memoria</span>' + S.scenarios.map(function (s, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-sc="' + i + '">' + esc(s.n) + "</button>"; }).join("") + "</div>" +
       S.vars.map(function (v) {
         return '<div class="vsim__f"><label for="vs-' + v.k + '">' + esc(v.l) + '</label><output id="vs-' + v.k + '-o" for="vs-' + v.k + '"></output>' +
-          '<input type="range" id="vs-' + v.k + '" data-k="' + v.k + '" min="' + v.min + '" max="' + v.max + '" step="' + v.step + '" value="' + v.base + '"' + (v.hint ? ' aria-describedby="vs-' + v.k + '-h"' : "") + ">" +
-          (v.hint ? '<p class="vsim__h" id="vs-' + v.k + '-h">' + esc(v.hint) + "</p>" : "") + "</div>";
+          '<input type="range" id="vs-' + v.k + '" data-k="' + v.k + '" min="' + v.min + '" max="' + v.max + '" step="' + v.step + '" value="' + v.base + '"' + (v.hint && v.k === "oc" ? ' aria-describedby="vs-' + v.k + '-h"' : "") + ">" +
+          (v.hint && v.k === "oc" ? '<p class="vsim__h" id="vs-' + v.k + '-h">' + esc(v.hint) + "</p>" : "") + "</div>";
       }).join("") +
       '<button type="button" class="vsim__reset" id="vsReset">Restablecer valores</button></form>' +
       '<div class="vsim__out" id="vsOut" aria-live="polite"></div>' +
@@ -323,10 +323,12 @@
     var bp = B ? '<div class="bp2" role="table" aria-label="Service Blueprint resumido">' +
       '<div class="bp2__r bp2__r--h" role="row"><span role="columnheader"><span class="sr">Capa</span></span>' + B.phases.map(function (p) { return '<span role="columnheader">' + esc(p) + "</span>"; }).join("") + "</div>" +
       B.rows.map(function (r, k) { return '<div class="bp2__r' + (k === 2 ? " bp2__r--line" : k === 3 ? " bp2__r--vis" : "") + '" role="row"><span role="rowheader" class="bp2__l">' + esc(r[0]) + "</span>" + r[1].map(function (c, i) { return '<span role="cell" data-l="' + esc(B.phases[i]) + '">' + esc(c) + "</span>"; }).join("") + "</div>"; }).join("") +
-      "</div>" + '<p class="sx-p bp2__t">' + esc(B.text) + " " + zoomBtn(B.img, "Ver el Service Blueprint original") + "</p>" : "";
+      "</div>" : "";
+    var bpFig = B ? '<figure class="sx-bpimg"><button type="button" data-zoom-src="' + B.img[0] + '" data-zoom-alt="' + esc(B.img[1]) + '"><img src="' + B.img[0] + '" alt="' + esc(B.img[1]) + '" loading="lazy"><span>Ampliar</span></button>' +
+      '<figcaption>' + esc(B.text) + "</figcaption></figure>" + more("Ver el blueprint resumido por fases", bp) : "";
     return sec("sxBlueprint", "paper", head("sxBlueprint", "Service Blueprint y prototipo", D.team.lead) +
       '<p class="sx-team">Entregables del equipo · no forman parte de mi aportación individual</p>' +
-      bp +
+      bpFig +
       '<div class="sx-vid">' +
       '<div class="sx-vid__f" id="sxVid"><img src="' + V.poster + '" alt="" loading="lazy">' +
       '<button type="button" class="sx-vid__play" id="sxVidPlay" data-id="' + V.id + '"><span aria-hidden="true">▶</span> Ver el vídeo del prototipo</button>' +
@@ -334,14 +336,14 @@
       '<div class="sx-vid__t"><p class="sx-p">' + esc(V.text) + '</p><p class="sx-p"><a href="https://www.youtube.com/watch?v=' + V.id + '" target="_blank" rel="noopener">Abrir el vídeo en YouTube ↗</a></p></div>' +
       "</div>" +
       (P ? '<div class="sx-proto">' + P.imgs.map(function (im) { return '<button type="button" class="sx-proto__i" data-zoom-src="' + im[0] + '" data-zoom-alt="' + esc(im[1]) + '"><img src="' + im[0] + '" alt="' + esc(im[1]) + '" loading="lazy"><span>' + esc(im[1]) + "</span></button>"; }).join("") + "</div>" +
-        '<p class="sx-p sx-proto__e">' + esc(P.eval) + "</p>" : ""));
+        more("Cómo se evaluó el prototipo", '<p class="sx-p">' + esc(P.eval) + "</p>") : ""));
   }
 
   /* ---------- Conclusiones ---------- */
   function cierre() {
     var X = D.close;
     return sec("sxCierre", "", head("sxCierre", "Lo que demuestra el proyecto", X.lead) +
-      '<ol class="sx-skills">' + X.skills.map(function (s) { return "<li><b>" + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></li>"; }).join("") + "</ol>" +
+      '<ul class="sx-chips" aria-label="Competencias">' + X.skills.map(function (s) { return '<li title="' + esc(s[1]) + '">' + esc(s[0]) + "</li>"; }).join("") + "</ul>" +
       '<div class="sx-two"><div><h3 class="sx-h3">Limitaciones</h3><ul class="sx-plain">' + li(X.limits) + '</ul></div><div><h3 class="sx-h3">Cómo se validaría</h3><ul class="sx-plain">' + li(X.next) + "</ul></div></div>");
   }
 
@@ -486,6 +488,7 @@
       });
     };
     drawAll();
+    all(sx, "details").forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) drawAll(); }); });
     all(sx, "[data-chart]").forEach(tooltips);
     var rc = sx.querySelector("#sxResC");
     if (rc) {
