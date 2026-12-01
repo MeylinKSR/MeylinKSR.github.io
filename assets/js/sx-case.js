@@ -72,7 +72,7 @@
       list.map(function (t, i) { return '<div class="sx-tabs__p" role="tabpanel" id="' + id + "P" + i + '" aria-labelledby="' + id + "T" + i + '"' + (i ? " hidden" : "") + ">" + t[1] + "</div>"; }).join("") + "</div>";
   }
   function who(k) {
-    var L = { yo: "Mi aportación", eq: "Equipo", comp: "Compañeras del equipo", ia: "Extensión con IA" };
+    var L = { ia: "Extensión con IA" };
     return '<span class="sx-who sx-who--' + k + '">' + L[k] + "</span>";
   }
 
@@ -81,23 +81,23 @@
     { n: "Conceptualización", go: "sxConcepto", q: "¿Qué oportunidad hay en acercar otras culturas a los estudiantes?",
       m: ["Perspectivas por extremos", "Insights «necesita… porque…»", "Pregunta de diseño"],
       d: ["Un país distinto cada semestre, empezando por Japón", "Los cinco sentidos como hilo de la visita", "Inmersión compartida, sin gafas ni pantallas individuales"],
-      r: "El concepto de SENTIMIX y la pregunta que guía todo el proyecto.", w: ["eq", "yo"] },
+      r: "El concepto de SENTIMIX y la pregunta que guía todo el proyecto." },
     { n: "Estrategia", go: "sxEstrategia", q: "¿Para quién es el servicio y qué quiere conseguir?",
       m: ["Misión, visión y valores", "Objetivos SMART", "Diagramas de persona", "Propuesta de valor"],
       d: ["El centro educativo contrata; el alumnado de 12 a 18 años vive la experiencia", "El público general, como segundo segmento", "Competir en experiencia compartida, no en tecnología"],
-      r: "Público objetivo definido y una propuesta de valor para cliente y usuario.", w: ["yo"] },
+      r: "Público objetivo definido y una propuesta de valor para cliente y usuario." },
     { n: "Diseño del servicio", go: "sxDiseno", q: "¿Qué ideas merecen la pena y cómo se vive la visita?",
       m: ["Crazy Eight", "Matriz de facilidad y valor", "Customer Journey Maps", "Service Blueprint"],
       d: ["Priorizar la actividad sensorial, el personal de apoyo y los descansos interactivos", "Resolver el pre-servicio para el profesor", "Enganchar al alumnado apático con relato y juego"],
-      r: "Un recorrido antes, durante y después de la visita.", w: ["yo", "comp"] },
+      r: "Un recorrido antes, durante y después de la visita." },
     { n: "Modelo de negocio", go: "sxModelo", q: "¿Cómo se sostiene el servicio?",
       m: ["Business Model Canvas", "Plan financiero a seis años"],
       d: ["Los centros, a la vez cliente principal y socio clave", "Ingresos por entradas, eventos privados y recuerdos", "Revisar las cifras antes de darlas por buenas"],
-      r: "Un modelo de negocio coherente con la propuesta de valor y su estudio de viabilidad.", w: ["yo"] },
+      r: "Un modelo de negocio coherente con la propuesta de valor y su estudio de viabilidad." },
     { n: "Materialización", go: "sxMaterializacion", q: "¿Cómo se ve y cómo se vive SENTIMIX?",
       m: ["Plano y maquetas 2D y 3D", "Vídeo del recorrido", "Web experiencial"],
       d: ["Cinco salas alrededor de la recepción", "Probar la idea con personas mediante la maqueta", "Llevar el concepto a una web navegable"],
-      r: "El prototipo académico y, después, una web 3D que se puede recorrer.", w: ["comp", "ia"] },
+      r: "El prototipo académico y, después, una web 3D que se puede recorrer." },
   ];
   function explorador() {
     return '<div class="sx-phx" id="sxProceso"><div class="sx-phx__h"><p class="cx-k">Explorador del proceso</p><h3>De la idea al servicio, en cinco fases</h3></div>' +
@@ -110,7 +110,7 @@
     return '<p class="sx-phx__q">' + esc(p.q) + "</p>" +
       '<div class="sx-phx__cols"><div><p class="cx-k">Metodologías</p><ul class="sx-phx__m">' + li(p.m) + "</ul></div>" +
       '<div><p class="cx-k">Decisiones</p><ul class="sx-phx__d">' + li(p.d) + "</ul></div></div>" +
-      '<div class="sx-phx__r"><p><b>Resultado.</b> ' + esc(p.r) + "</p><p class=\"sx-phx__w\">" + p.w.map(who).join(" ") + '</p><a class="mini-link" href="#' + p.go + '" data-scroll="' + p.go + '">Ver en detalle ↓</a></div>';
+      '<div class="sx-phx__r"><p><b>Resultado.</b> ' + esc(p.r) + "</p>" + '<a class="mini-link" href="#' + p.go + '" data-scroll="' + p.go + '">Ver en detalle ↓</a></div>';
   }
 
   /* ---------- 01 Concepto y oportunidad ---------- */
@@ -122,20 +122,6 @@
       '<svg class="flowin__lines" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true">' + [37, 112, 188, 263].map(function (y) { return '<path d="M0,' + y + " C60," + y + ' 60,150 120,150"/>'; }).join("") + "</svg>" +
       '<div class="flowin__to sx-q"><p class="cx-k">Pregunta de diseño</p><p class="sx-q__t">' + esc(R.question) + '</p><p class="sx-q__s">Lema del proyecto: <i>«El mundo al alcance de todos»</i></p></div></div>' +
       explorador());
-  }
-
-  /* ---------- 02 Mi aportación ---------- */
-  function aportacion() {
-    var M = D.me;
-    var map = M.map.map(function (x) { return [x[0], x[1] === "yo" ? "yo" : "comp"]; });
-    return sec("sxAporte", "02", "Mi aportación", "SENTIMIX fue un proyecto de seis personas. Yo me centré en la estrategia, el diseño del servicio y el modelo de negocio, y coordiné el desarrollo del trabajo.", "paper",
-      '<ol class="sx-layers" aria-label="Tres capas del caso">' +
-      '<li class="sx-layers__eq"><p class="cx-k">Proyecto académico</p><b>Trabajo colectivo del equipo</b><span>Concepto, memoria, prototipo y presentación.</span></li>' +
-      '<li class="sx-layers__yo"><p class="cx-k">Mi aportación</p><b>Estrategia, servicio, negocio y coordinación</b><span>Lo que se marca como mío en esta página.</span></li>' +
-      '<li class="sx-layers__ia"><p class="cx-k">Después del proyecto</p><b>Web experiencial hecha con IA</b><span>Una extensión para el portfolio, no parte de la entrega.</span></li>' +
-      "</ol>" +
-      '<div class="sx-me"><dl class="sx-me__areas">' + M.areas.map(function (a) { return '<div class="' + (a[0] === "Gestión del proyecto" ? "is-key" : "") + '"><dt>' + esc(a[0] === "Gestión del proyecto" ? "Coordinación del proyecto" : a[0]) + "</dt><dd>" + esc(a[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      '<div class="sx-me__map"><p class="cx-k">Quién hizo cada entregable</p><ul>' + map.map(function (x) { return '<li class="is-' + x[1] + '"><span>' + esc(x[0]) + "</span>" + who(x[1]) + "</li>"; }).join("") + "</ul></div></div>");
   }
 
   /* ---------- 03 Estrategia y público objetivo ---------- */
@@ -162,7 +148,7 @@
       '<p class="cx-p sx-mv__v"><b>Valores.</b> ' + esc(St.values) + "</p>" +
       '<ol class="sx-smart2">' + St.smart.map(function (x) { return "<li><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ol>" +
       '<p class="cx-note">Objetivos SMART planteados para un lanzamiento hipotético en 2025. No se llegaron a ejecutar.</p>';
-    return sec("sxEstrategia", "03", "Para quién y con qué rumbo", "Antes de diseñar nada decidimos a quién servía SENTIMIX. La clave fue separar a quien contrata de quien vive la experiencia.", "",
+    return sec("sxEstrategia", "02", "Para quién y con qué rumbo", "Antes de diseñar nada decidimos a quién servía SENTIMIX. La clave fue separar a quien contrata de quien vive la experiencia.", "",
       tabs("sxEt", "Estrategia del negocio", [["Público objetivo", publico], ["Propuesta de valor", valor], ["Misión y objetivos", rumbo]]) +
       orig([m("07", "Cliente objetivo y persona del profesor", 6), m("13", "Lienzo de propuesta de valor", 12)]));
   }
@@ -186,14 +172,14 @@
       '<p class="cjm__who" id="sxCjmWho"></p><div class="cjm__scroll" tabindex="0" role="region" aria-label="Customer Journey Map"><div class="cjm__grid sx-cjm__grid" id="sxCjm" role="tabpanel" aria-labelledby="sxJt0"></div></div>' +
       '<ul class="sx-take">' + li(J.takeaways) + "</ul></div>";
     var lane = ["t", "u", "t", "b", "b"], lines = { 1: "Línea de interacción", 2: "Línea de visibilidad", 3: "Línea de interacción interna" };
-    var bp = '<p class="cx-p">' + esc(B.text) + " " + who("comp") + "</p>" +
+    var bp = '<p class="cx-p">' + esc(B.text) + "</p>" +
       '<div class="bp sx-bp" tabindex="0" role="region" aria-label="Service Blueprint"><div class="bp__grid"><div class="sx-bp__ph"></div>' + B.phases.map(function (p, i) { return '<div class="sx-bp__ph"><span>' + (i + 1) + "</span>" + esc(p) + "</div>"; }).join("") +
       B.rows.map(function (r, k) {
         return (lines[k] ? '<div class="bp__line' + (k === 2 ? " bp__line--v" : "") + '">' + lines[k] + "</div>" : "") +
           '<div class="bp__lane bp__lane--' + lane[k] + '">' + esc(r[0]) + "</div>" + r[1].map(function (c) { return '<div class="bp__c bp__c--' + lane[k] + '">' + esc(c) + "</div>"; }).join("");
       }).join("") + "</div></div>" +
-      '<p class="cx-note">Lo desarrollaron otras integrantes del equipo; aquí está reconstruido a partir del original. ' + zoomBtn(B.img, "Ampliar el original") + "</p>";
-    return sec("sxDiseno", "04", "Diseñar el servicio, decidir qué hacer", "Generamos ideas para cada perfil y las puntuamos de 1 a 5 en facilidad y valor. Con las elegidas, dibujamos el recorrido del profesor y del alumnado.", "paper",
+      '<p class="cx-note">Reconstruido a partir del original del equipo. ' + zoomBtn(B.img, "Ampliar el original") + "</p>";
+    return sec("sxDiseno", "03", "Diseñar el servicio, decidir qué hacer", "Generamos ideas para cada perfil y las puntuamos de 1 a 5 en facilidad y valor. Con las elegidas, dibujamos el recorrido del profesor y del alumnado.", "paper",
       '<ol class="steps sx-steps" aria-label="Fases de diseño">' + D.process.steps.slice(0, 5).map(function (s) { return "<li>" + esc(s.t) + "</li>"; }).join("") + "</ol>" +
       tabs("sxDt", "Herramientas de diseño", [["Priorización de ideas", matriz], ["Customer Journey Maps", cjm], ["Service Blueprint", bp]]) +
       orig([m("27", "Tablas de priorización", 26), m("29", "Customer Journey Map del profesor", 28), m("31", "Service Blueprint", 30)]));
@@ -207,9 +193,9 @@
       return '<button type="button" class="cbmc__b cbmc__b--' + b[0] + '" data-b="' + i + '" aria-pressed="' + (b[0] === "vp") + '"><b>' + esc(b[1]) + "</b><span>" + esc(b[2][0]) + (b[2].length > 1 ? ' <i>+' + (b[2].length - 1) + "</i>" : "") + "</span></button>";
     }).join("") + '</div><div class="sx-bmcd" id="sxBmcD" aria-live="polite"></div>';
     var kpis = [["Ingresos comerciales previstos en 2025", eur(F.incomeTotal[0])], ["Primer año con resultado positivo", String(firstPos)], ["Resultado acumulado 2025–2030", eur(K.cum[K.cum.length - 1])]];
-    return sec("sxModelo", "05", "Un modelo de negocio que se sostiene", B.lead + " Pulsa un bloque del canvas para verlo entero.", "",
+    return sec("sxModelo", "04", "Un modelo de negocio que se sostiene", B.lead + " Pulsa un bloque del canvas para verlo entero.", "",
       canvas +
-      '<div class="sx-via"><div class="sx-via__h"><p class="cx-k">Viabilidad, en resumen</p><p>Estudiamos la viabilidad con un plan a seis años. Al revisarlo para este portfolio encontré ' + F.issues.length + " incoherencias, que se explican en el análisis.</p></div>" +
+      '<div class="sx-via"><div class="sx-via__h"><p class="cx-k">Viabilidad, en resumen</p><p>Estudiamos la viabilidad con un plan a seis años. Al revisarlo se detectaron ' + F.issues.length + " incoherencias, que se explican en el análisis.</p></div>" +
       '<dl class="sx-via__k">' + kpis.map(function (k) { return "<div><dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
       more("Ver el análisis financiero", finanzas()) +
       more("Abrir el simulador de viabilidad", simulador(), "sx-more--sim") +
@@ -264,15 +250,15 @@
   var TOUR = [["model", "Maqueta 3D", "", "Gírala y acércate"], ["r1", "Vista", "視", "Japón desde un tren"], ["r2", "Oído", "聴", "Sonidos del país"], ["r3", "Olfato", "嗅", "Adivina el aroma"], ["r4", "Tacto", "触", "Materiales y texturas"], ["r5", "Gusto", "味", "Sabores de Japón"], ["entradas", "Organizar una visita", "", "Cálculo orientativo"]];
   function materializacion() {
     var V = D.video, P = D.prototype, W = D.web, X = D.close;
-    return sec("sxMaterializacion", "06", "Del plano a una experiencia que se puede recorrer", "El resultado final del proceso: el concepto convertido en un espacio con cinco salas. Primero como prototipo del equipo y, después, como una web 3D.", "night",
+    return sec("sxMaterializacion", "05", "Del plano a una experiencia que se puede recorrer", "El resultado final del proceso: el concepto convertido en un espacio con cinco salas. Primero como prototipo del equipo y, después, como una web 3D.", "night",
       '<div class="sx-live">' +
-      '<div class="sx-live__h"><p class="cx-k">Web experiencial ' + who("ia") + '</p><p>Una extensión que hice después del proyecto académico, con ayuda de IA. Elige una sala y se abre aquí mismo.</p></div>' +
+      '<div class="sx-live__h"><p class="cx-k">Web experiencial ' + who("ia") + '</p><p>Una extensión posterior al proyecto académico, hecha con ayuda de IA. Elige una sala y se abre aquí mismo.</p></div>' +
       '<div class="bz bz--live" id="sxBz"><div class="bz__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>' + esc(W.title) + '</span><button type="button" class="bz__max" id="sxMax" aria-pressed="false">Ampliar</button></div>' +
       '<div class="bz__view" id="sxView"><img src="' + IMG + 'web-maqueta.webp" alt="" width="1800" height="1147"><button type="button" class="btn btn--small bz__load" id="sxLoad">Cargar la web aquí</button></div></div>' +
       '<div class="tour sx-tour" role="group" aria-label="Partes de la web">' + TOUR.map(function (t) { return '<button type="button" data-go="' + t[0] + '">' + (t[2] ? '<i lang="ja" aria-hidden="true">' + t[2] + "</i>" : "") + "<b>" + esc(t[1]) + "</b><span>" + esc(t[3]) + "</span></button>"; }).join("") + "</div>" +
       '<p class="lab__links"><a href="' + W.url + '" target="_blank" rel="noopener">Abrir la web en otra pestaña <span aria-hidden="true">↗</span></a> · ' + esc(W.note) + "</p>" +
       "</div>" +
-      '<div class="sx-proto"><div class="sx-proto__txt"><p class="cx-k">Prototipo académico ' + who("comp") + "</p><p>" + esc(V.text) + "</p>" +
+      '<div class="sx-proto"><div class="sx-proto__txt"><p class="cx-k">Prototipo académico del equipo</p><p>' + esc(V.text) + "</p>" +
       '<div class="sx-proto__th">' + P.imgs.map(function (im) { return zimg(im, "sx-proto__i"); }).join("") + "</div>" +
       more("Cómo se evaluó", '<p class="cx-p">' + esc(P.eval) + "</p>", "sx-more--dark") + "</div>" +
       '<div class="sx-vid__f" id="sxVid"><img src="' + V.poster + '" alt="" loading="lazy">' +
@@ -289,7 +275,7 @@
       l.href = "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=" + encodeURIComponent("五感視聴嗅触味") + "&display=swap";
       document.head.appendChild(l);
     }
-    return '<div class="view sx"><article>' + hero() + nav() + concepto() + aportacion() + estrategia() + diseno() + modelo() + materializacion() + (nextHtml || "") + "</article></div>";
+    return '<div class="view sx"><article>' + hero() + nav() + concepto() + estrategia() + diseno() + modelo() + materializacion() + (nextHtml || "") + "</article></div>";
   };
 
   /* ---------- Gráficos SVG ---------- */
