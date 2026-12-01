@@ -197,7 +197,8 @@ window.PROJECTS = [
   },
   {
     slug: "sentimix",
-    title: "Sentimix",
+    sx: true,
+    title: "SENTIMIX",
     kicker: "Experiencia inmersiva en Madrid",
     discipline: "Innovación",
     year: "",
