@@ -567,3 +567,20 @@ ol.cjm2 { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; }
 
 @media (prefers-reduced-motion: reduce) { .sx *, .sx *::before { transition: none !important; animation: none !important; } }
 @media (max-width: 559px) { .sxw__collage { grid-template-columns: minmax(0, 1fr); } }
+
+/* Estrategia dentro del concepto (fondo claro) */
+.sx-more--strat { margin-top: clamp(2.4rem, 5vw, 3.4rem); }
+.sx-more--strat .sx-strat__k { color: var(--terra); }
+.sx-more--strat .sx-strat p { color: var(--ink-2); }
+.sx-more--strat .sx-strat__q { color: var(--azul) !important; }
+.sx-more--strat .sx-smart div { border-top-color: var(--linea); }
+.sx-more--strat .sx-smart dt { color: var(--ink); }
+.sx-more--strat .sx-smart dd { color: var(--ink-2); }
+
+/* La experiencia digital sobre azul */
+.sxb--blue .sx-note--light { color: #A9BBCC; }
+.sxb--blue .sx-who--ai { color: #D5E3F0; }
+.sxb--blue .sxw__th span, .sxb--blue .sxw__c span { color: #A9BBCC; }
+.sxb--blue .sxw__lab p { color: #C9D5E1; }
+.sxb--blue .sxw__title { color: var(--arena); }
+.sxb--blue .sx-vid__f { background: #0E2F4A; }

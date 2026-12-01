@@ -25,7 +25,6 @@
       (lead ? '<p class="sxb__lead">' + esc(lead) + "</p>" : "") + "</div></header>" + inner + "</div></section>";
   }
   function band(id, cls, inner) { return '<div class="sxband sxband--' + cls + '"' + (id ? ' id="' + id + '"' : "") + '><div class="wrap">' + inner + "</div></div>"; }
-  function who(k) { return k === "yo" ? '<span class="sx-who sx-who--me">Mi aportación</span>' : '<span class="sx-who">Equipo</span>'; }
   function more(summary, inner, cls) { return '<details class="sx-more' + (cls ? " " + cls : "") + '"><summary>' + esc(summary) + "</summary><div>" + inner + "</div></details>"; }
   function zoomBtn(img, label) { return '<button type="button" class="sx-link" data-zoom-src="' + img[0] + '" data-zoom-alt="' + esc(img[1]) + '">' + esc(label) + "</button>"; }
   function zimg(img, cls, extra) { return '<button type="button" class="sx-zi ' + (cls || "") + '" data-zoom-src="' + img[0] + '" data-zoom-alt="' + esc(img[1]) + '"><img src="' + img[0] + '" alt="' + esc(img[1]) + '" loading="lazy">' + (extra || "") + "</button>"; }
@@ -76,35 +75,20 @@
       "</div><figcaption>Plano original. Pulsa una zona.</figcaption></figure>" +
       "</div>" +
       '<p class="sx-note sx-note--light">' + esc(S.note) + " " + esc(S.gap) + "</p>") : "";
-    return block("sxConcepto", "01", "El concepto", null, "ivory", top) + sen;
+    var St = D.me && D.me.strategy;
+    var strat = St ? more("Misión, visión, valores y objetivos SMART",
+      '<div class="sx-strat"><div><p class="sx-strat__k">Visión</p><p class="sx-strat__q">«' + esc(St.vision) + '»</p><p class="sx-strat__k">Misión</p><p class="sx-strat__q">«' + esc(St.mission) + '»</p><p class="sx-strat__k">Valores</p><p>' + esc(St.values) + "</p></div>" +
+      '<dl class="sx-smart">' + St.smart.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
+      '<p class="sx-note">Objetivos planteados en el proyecto académico para un lanzamiento hipotético en 2025. No se llegaron a ejecutar.</p>', "sx-more--strat") : "";
+    return block("sxConcepto", "01", "El concepto", null, "ivory", top + strat) + sen;
   }
 
-  /* ---------- 02 Mi aportación individual ---------- */
-  function aportacion() {
-    var M = D.me, S = M.strategy, W = D.web;
-    var strat = S ? more("Misión, visión, valores y objetivos SMART",
-      '<div class="sx-strat"><div><p class="sx-strat__k">Visión</p><p class="sx-strat__q">«' + esc(S.vision) + '»</p><p class="sx-strat__k">Misión</p><p class="sx-strat__q">«' + esc(S.mission) + '»</p><p class="sx-strat__k">Valores</p><p>' + esc(S.values) + "</p></div>" +
-      '<dl class="sx-smart">' + S.smart.map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
-      '<p class="sx-note sx-note--light">Objetivos planteados en el proyecto académico para un lanzamiento hipotético en 2025. No se llegaron a ejecutar.</p>', "sx-more--dark") : "";
-    var layers =
-      '<ol class="sxa__layers" aria-label="Tres capas de autoría">' +
-      '<li class="is-team"><span class="sxa__k">Proyecto académico</span><b>Equipo de seis integrantes</b><p>Investigación, Service Blueprint y prototipo de las instalaciones.</p></li>' +
-      '<li class="is-me"><span class="sxa__k">Mi aportación individual</span><b>Estrategia, diseño del servicio y negocio</b><p>Concepto, propuesta de valor, priorización, journeys, modelo de negocio y plan financiero, además de coordinar al equipo.</p></li>' +
-      '<li class="is-ai"><span class="sxa__k">Extensión posterior</span><b>Experiencia digital con ayuda de IA</b><p>' + esc(W.who) + "</p></li>" +
-      "</ol>";
-    var areas = '<ol class="sxa__areas">' + M.areas.map(function (a, i) { return '<li><span class="sxa__i">' + (i + 1) + "</span><h3>" + esc(a[0]) + "</h3><p>" + esc(a[1]) + "</p></li>"; }).join("") + "</ol>";
-    var map = '<div class="sxa__map"><h3 class="sxs sxs--light">Entregables</h3><ul class="sx-own">' + M.map.map(function (m) { return '<li class="' + (m[1] === "yo" ? "is-me" : "") + '"><span>' + esc(m[0]) + "</span>" + (m[1] === "yo" ? "" : who(m[1])) + "</li>"; }).join("") + "</ul>" + '<p class="sxa__legend"><i></i>Con mi aportación</p>' +
-      '<p class="sxa__note">' + esc(M.note) + "</p></div>";
-    return block("sxYo", "02", "Mi aportación individual", null, "blue", layers + '<div class="sxa">' + areas + map + "</div>" + strat);
-  }
-
-  /* ---------- 03 Diseño del servicio ---------- */
+  /* ---------- 02 Diseño del servicio ---------- */
   function procStrip() {
     var P = D.process;
     return '<ol class="sx-proc" aria-label="Proceso de diseño">' + P.steps.map(function (s, i) {
-      return '<li class="sx-proc__s' + (s.who === "yo" ? " is-me" : "") + '"><span class="sx-proc__n">' + (i + 1) + "</span><h3>" + esc(s.t) + '</h3><span class="sr">' + (s.who === "yo" ? "Con mi aportación" : "Equipo") + "</span></li>";
+      return '<li class="sx-proc__s"><span class="sx-proc__n">' + (i + 1) + "</span><h3>" + esc(s.t) + "</h3></li>";
     }).join("") + "</ol>" +
-      '<p class="sx-proc__key"><i class="is-me"></i> Fases con mi aportación <i></i> Fases del equipo</p>' +
       more("Qué se hizo en cada fase", '<ol class="sx-plain sx-plain--n">' + P.steps.map(function (s) { return "<li><b>" + esc(s.t) + ".</b> " + esc(s.d) + (s.tools && s.tools.length ? ' <span class="sx-proc__tools">' + s.tools.map(esc).join(" · ") + "</span>" : "") + "</li>"; }).join("") + "</ol>" + (P.note ? '<p class="sx-note">' + esc(P.note) + "</p>" : ""));
   }
   function pCliente() {
@@ -156,13 +140,13 @@
       '<div class="bp2__r bp2__r--h" role="row"><span role="columnheader"><span class="sr">Capa</span></span>' + B.phases.map(function (p) { return '<span role="columnheader">' + esc(p) + "</span>"; }).join("") + "</div>" +
       B.rows.map(function (r, k) { return '<div class="bp2__r' + (k === 2 ? " bp2__r--line" : k === 3 ? " bp2__r--vis" : "") + '" role="row"><span role="rowheader" class="bp2__l">' + esc(r[0]) + "</span>" + r[1].map(function (c, i) { return '<span role="cell" data-l="' + esc(B.phases[i]) + '">' + esc(c) + "</span>"; }).join("") + "</div>"; }).join("") +
       "</div>";
-    return '<p class="sxd__intro">' + esc(B.text) + ' <span class="sx-who">Entregable del equipo</span></p>' +
+    return '<p class="sxd__intro">' + esc(B.text) + '</p>' +
       '<figure class="sx-bpimg">' + zimg(B.img, "", "<span>Ampliar</span>") + "</figure>" +
       more("Ver el blueprint resumido por fases", bp);
   }
   function diseno() {
     var tabs = [["Cliente y usuario", pCliente()], ["Propuesta de valor", pValor()], ["Customer Journeys", pJourney()], ["Service Blueprint", pBlueprint()]];
-    return block("sxDiseno", "03", "Diseño del servicio", D.process.lead, "ivory",
+    return block("sxDiseno", "02", "Diseño del servicio", D.process.lead, "ivory",
       procStrip() +
       '<div class="sxd">' +
       '<div class="sxd__tabs" role="tablist" aria-label="Herramientas de diseño del servicio">' + tabs.map(function (t, i) { return '<button type="button" role="tab" id="sxDt' + i + '" aria-controls="sxDp' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + '><span>' + String(i + 1).padStart(2, "0") + "</span>" + esc(t[0]) + "</button>"; }).join("") + "</div>" +
@@ -170,10 +154,10 @@
       "</div>");
   }
 
-  /* ---------- 04 Decisiones y priorización ---------- */
+  /* ---------- 03 Decisiones y priorización ---------- */
   function decisiones() {
     var M = D.matrix;
-    return block("sxMatriz", "04", "Decisiones y priorización", M.lead, "sand",
+    return block("sxMatriz", "03", "Decisiones y priorización", M.lead, "sand",
       '<div class="pm">' +
       '<div class="pm__chart"><div class="pm__plot" role="group" aria-label="Matriz de facilidad y valor. Eje horizontal: facilidad de implementación de 1 a 5. Eje vertical: valor para el usuario de 1 a 5.">' +
       '<div class="pm__zone" aria-hidden="true"><span>Alto valor y más fácil</span></div>' +
@@ -193,7 +177,7 @@
       '<p class="sx-note">' + esc(M.note) + "</p>");
   }
 
-  /* ---------- 05 Estrategia y viabilidad económica ---------- */
+  /* ---------- 04 Estrategia y viabilidad económica ---------- */
   function finanzas() {
     var F = D.fin; if (!F) return "";
     var K = calcFin(F), Y = F.years, i26 = 1;
@@ -260,15 +244,15 @@
     var B = D.bmc;
     var bmc = B ? '<div class="sbmc__wrap"><div class="sbmc__h"><h3 class="sxs sxs--big">Modelo de negocio</h3><p>' + esc(B.lead) + " " + zoomBtn(B.img, "Ver el Canvas original") + "</p></div>" +
       '<div class="sbmc">' + B.blocks.map(function (b) { return '<section class="sbmc__b sbmc__b--' + b[0] + '"><h4>' + esc(b[1]) + "</h4><ul>" + li(b[2].slice(0, 3)) + "</ul></section>"; }).join("") + "</div></div>" : "";
-    return block("sxEstrategia", "05", "Estrategia y viabilidad económica", null, "ivory", bmc + finanzas()) + simulador();
+    return block("sxEstrategia", "04", "Estrategia y viabilidad económica", null, "ivory", bmc + finanzas()) + simulador();
   }
 
-  /* ---------- 06 La experiencia digital ---------- */
+  /* ---------- 05 La experiencia digital ---------- */
   function experiencia() {
     var V = D.video, P = D.prototype, W = D.web;
     var idea =
       '<div class="sxw__step sxw__step--idea">' +
-      '<div class="sxw__lab"><span class="sxw__k">La idea</span><h3>Prototipo del proyecto académico</h3><p>' + esc(V.text) + ' <span class="sx-who">Entregable del equipo</span></p></div>' +
+      '<div class="sxw__lab"><span class="sxw__k">La idea</span><h3>Prototipo del proyecto académico</h3><p>' + esc(V.text) + "</p></div>" +
       '<div class="sxw__idea">' +
       '<div class="sx-vid__f" id="sxVid"><img src="' + V.poster + '" alt="" loading="lazy">' +
       '<button type="button" class="sx-vid__play" id="sxVidPlay" data-id="' + V.id + '"><span aria-hidden="true">▶</span> Ver el vídeo del prototipo</button>' +
@@ -288,7 +272,7 @@
       "</div>" +
       '<p class="sx-note sx-note--light">' + esc(W.note) + "</p>" +
       "</div>";
-    return block("sxWeb", "06", "La experiencia digital", null, "dark",
+    return block("sxWeb", "05", "La experiencia digital", null, "blue",
       '<p class="sxw__title">De la idea a la experiencia</p>' + idea + '<div class="sxw__arrow" aria-hidden="true"></div>' + exp);
   }
 
@@ -310,7 +294,7 @@
         var l = document.createElement("link"); l.id = f[0]; l.rel = "stylesheet"; l.href = f[1]; document.head.appendChild(l);
       });
     }
-    return '<div class="view sx"><article>' + hero() + nav() + concepto() + aportacion() + diseno() + decisiones() + estrategia() + experiencia() + cierre() + (nextHtml || "") + "</article></div>";
+    return '<div class="view sx"><article>' + hero() + nav() + concepto() + diseno() + decisiones() + estrategia() + experiencia() + cierre() + (nextHtml || "") + "</article></div>";
   };
 
   /* ---------- Gráficos SVG ---------- */
