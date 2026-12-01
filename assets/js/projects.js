@@ -208,7 +208,7 @@ window.PROJECTS = [
     cardDesc: "Diseño de un servicio educativo e inmersivo: propuesta de valor, journeys, modelo de negocio y revisión de su viabilidad.",
     cover: "assets/img/sentimix-cover.webp",
     coverAlt: "Portada de la web de Sentimix con un templo japonés entre cerezos.",
-    tryAt: "sxPrueba",
+    tryAt: "sxMaterializacion",
     tryLabel: "Ver la experiencia digital",
     role: "Diseño de servicios y estrategia de negocio",
     sections: [
