@@ -55,10 +55,24 @@
     logo: IMG + "logo.webp",
     heroImg: [IMG + "japon.webp", "Tres visitantes de espaldas frente a una proyección de cerezos y una pagoda.", "Recreación visual de la edición de Japón hecha para el portfolio. No forma parte de la memoria original."],
     chapters: [
-      ["sxReto", "Reto"], ["sxYo", "Mi parte"], ["sxCliente", "Cliente y usuario"], ["sxValor", "Propuesta de valor"],
-      ["sxProceso", "Proceso"], ["sxMatriz", "Priorización"], ["sxJourney", "Journey maps"], ["sxSentidos", "Cinco sentidos"],
-      ["sxNegocio", "Modelo de negocio"], ["sxViabilidad", "Viabilidad"], ["sxSimulador", "Simulador"], ["sxBlueprint", "Blueprint y prototipo"], ["sxCierre", "Conclusiones"],
+      ["sxConcepto", "El concepto"], ["sxYo", "Mi aportación"], ["sxDiseno", "Diseño del servicio"],
+      ["sxMatriz", "Decisiones"], ["sxEstrategia", "Estrategia y viabilidad"], ["sxWeb", "Experiencia digital"],
     ],
+
+    /* Extensión digital posterior, desarrollada para el portfolio con ayuda de IA (demos/sentimix) */
+    web: {
+      url: "demos/sentimix/index.html",
+      title: "Web experiencial de SENTIMIX",
+      who: "Una web interactiva hecha después del proyecto para el portfolio, con maqueta 3D y recorrido por las salas.",
+      text: "Lleva el concepto a una experiencia navegable: una maqueta 3D del local que se puede girar, un recorrido por las cinco salas y un cálculo orientativo de entradas. Se abre como página independiente.",
+      note: "Capturas reales de la web. Sus imágenes, textos y actividades son una interpretación para el portfolio a partir de la memoria, no material del proyecto académico.",
+      shots: [
+        [IMG + "web-maqueta.webp", "Maqueta 3D interactiva del local"],
+        [IMG + "web-olfato.webp", "Sala del olfato en la web"],
+        [IMG + "web-gusto.webp", "Sala del gusto en la web"],
+        [IMG + "web-vista.webp", "Sala de la vista en la web"],
+      ],
+    },
 
     reto: {
       lead: "Un espacio en Madrid que cada semestre recrea un país para recorrerlo con los cinco sentidos. Japón fue la primera edición. Partía de cuatro hipótesis:",
