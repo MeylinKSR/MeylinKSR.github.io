@@ -55,8 +55,9 @@
     logo: IMG + "logo.webp",
     heroImg: [IMG + "japon.webp", "Tres visitantes de espaldas frente a una proyección de cerezos y una pagoda.", "Recreación visual de la edición de Japón hecha para el portfolio. No forma parte de la memoria original."],
     chapters: [
-      ["sxConcepto", "El concepto"], ["sxDiseno", "Diseño del servicio"],
-      ["sxMatriz", "Decisiones"], ["sxEstrategia", "Estrategia y viabilidad"], ["sxWeb", "Experiencia digital"],
+      ["sxReto", "Reto"], ["sxPersonas", "Cliente y usuario"], ["sxValor", "Propuesta de valor"], ["sxIdeas", "Ideas"],
+      ["sxRecorrido", "Recorrido"], ["sxSentidos", "Cinco sentidos"], ["sxPrueba", "Pruébala"], ["sxNegocio", "Negocio"],
+      ["sxViabilidad", "Viabilidad"], ["sxCierre", "Conclusiones"],
     ],
 
     /* Extensión digital posterior, desarrollada para el portfolio con ayuda de IA (demos/sentimix) */

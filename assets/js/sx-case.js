@@ -18,146 +18,115 @@
      azul, terracota, verde azulado y violeta. */
   var C = ["#2B6A9E", "#C4683F", "#2E9C8A", "#8A6BB0"];
 
-  /* ---------- Piezas comunes ---------- */
-  function block(id, n, title, lead, cls, inner) {
-    return '<section class="sxb' + (cls ? " sxb--" + cls : "") + '" id="' + id + '" aria-labelledby="' + id + 'H"><div class="wrap">' +
-      '<header class="sxb__h"><span class="sxb__n" aria-hidden="true">' + n + '</span><div class="sxb__ht"><h2 id="' + id + 'H">' + title + "</h2>" +
-      (lead ? '<p class="sxb__lead">' + esc(lead) + "</p>" : "") + "</div></header>" + inner + "</div></section>";
+  /* ---------- Piezas comunes (sistema visual compartido con el caso Conexia: clases cx-*) ---------- */
+  var IMG = "assets/img/sentimix/";
+  var WEB = "demos/sentimix/index.html";
+  function head(id, n, h, lead) {
+    return '<header class="cx-h"><p class="cx-h__n">' + n + '</p><h2 id="' + id + 'H">' + esc(h) + "</h2>" + (lead ? '<p class="cx-h__lead">' + esc(lead) + "</p>" : "") + "</header>";
   }
-  function band(id, cls, inner) { return '<div class="sxband sxband--' + cls + '"' + (id ? ' id="' + id + '"' : "") + '><div class="wrap">' + inner + "</div></div>"; }
+  function sec(id, n, h, lead, cls, inner) {
+    return '<section class="cx-sec' + (cls ? " cx-sec--" + cls : "") + '" id="' + id + '" aria-labelledby="' + id + 'H"><div class="wrap">' + head(id, n, h, lead) + inner + "</div></section>";
+  }
   function more(summary, inner, cls) { return '<details class="sx-more' + (cls ? " " + cls : "") + '"><summary>' + esc(summary) + "</summary><div>" + inner + "</div></details>"; }
-  function zoomBtn(img, label) { return '<button type="button" class="sx-link" data-zoom-src="' + img[0] + '" data-zoom-alt="' + esc(img[1]) + '">' + esc(label) + "</button>"; }
+  function zoomBtn(img, label) { return '<button type="button" class="mini-link" data-zoom-src="' + img[0] + '" data-zoom-alt="' + esc(img[1]) + '">' + esc(label) + "</button>"; }
   function zimg(img, cls, extra) { return '<button type="button" class="sx-zi ' + (cls || "") + '" data-zoom-src="' + img[0] + '" data-zoom-alt="' + esc(img[1]) + '"><img src="' + img[0] + '" alt="' + esc(img[1]) + '" loading="lazy">' + (extra || "") + "</button>"; }
+  /* Material original: páginas y figuras de la memoria, sin datos personales (la portada con nombres y DNI no se publica) */
+  function orig(items, dark) {
+    return '<div class="sx-orig' + (dark ? " sx-orig--dark" : "") + '"><p class="sx-orig__k"><span aria-hidden="true">✦</span> Del trabajo original</p><ul>' +
+      items.map(function (o) {
+        var page = /\/mem-/.test(o[0]);
+        return '<li><button type="button" class="sx-orig__i' + (page ? " is-page" : "") + '" data-zoom-src="' + o[0] + '" data-zoom-alt="' + esc(o[1]) + '"><span class="sx-orig__th"><img src="' + o[0] + '" alt="" loading="lazy"></span>' +
+          "<b>" + esc(o[1]) + "</b><small>" + esc(o[2]) + "</small></button></li>";
+      }).join("") + "</ul></div>";
+  }
+  function m(n, label, pg) { return [IMG + "mem-" + n + ".webp", label, "Memoria · página " + pg]; }
+  function f(file, label, src) { return [IMG + file, label, src || "Figura de la memoria"]; }
 
   /* ---------- Portada ---------- */
   function hero() {
-    var meta = D.meta.filter(function (m) { return m[0] !== "Mi rol"; });
-    return '<header class="sxh">' +
-      '<div class="sxh__txt">' +
-      '<a class="back sxh__back" href="#proyectos"><span aria-hidden="true">←</span> Proyectos</a>' +
-      '<div class="sxh__main">' +
-      '<img class="sxh__logo" src="' + D.logo + '" alt="Logotipo original de SENTIMIX" width="320" height="320">' +
-      '<h1 class="sxh__t">SENTIMIX</h1>' +
-      '<p class="sxh__claim">Viajar a través de los sentidos</p>' +
-      '<p class="sxh__intro">Un servicio educativo para recorrer la cultura de un país con los cinco sentidos, sin salir de Madrid.</p>' +
+    return '<header class="cx-hero sx-hero"><div class="wrap">' +
+      '<a class="back" href="#proyectos"><span aria-hidden="true">←</span> Proyectos</a>' +
+      '<div class="cx-hero__grid"><div class="cx-hero__txt">' +
+      '<p class="eyebrow">Caso de estudio · Diseño de servicios</p>' +
+      '<h1 class="cx-hero__t"><img class="cx-hero__logo sx-hero__logo" src="' + D.logo + '" alt="">SENTIMIX</h1>' +
+      '<p class="cx-hero__sub">Viajar a través de los sentidos.</p>' +
+      '<p class="cx-hero__intro">Diseñamos un servicio educativo para recorrer la cultura de un país con los cinco sentidos, sin salir de Madrid. Cada semestre, un destino; la primera edición, Japón.</p>' +
+      '<div class="cx-hero__go"><a class="btn btn--small" href="#sxPrueba" data-scroll="sxPrueba">Probar la experiencia <span aria-hidden="true">↓</span></a><a class="btn btn--small btn--ghost" href="#sxRecorrido" data-scroll="sxRecorrido">Ver el trabajo original</a></div>' +
       "</div>" +
-      '<p class="sxh__role"><span>Mi rol</span>Diseño de servicios y estrategia de negocio</p>' +
+      '<figure class="cx-duo sx-duo" aria-label="La web experiencial y el plano original">' +
+      '<div class="bz"><div class="bz__bar" aria-hidden="true"><i></i><i></i><i></i><span>Experiencia digital · extensión posterior con IA</span></div><img src="' + IMG + 'web-maqueta.webp" alt="Maqueta 3D interactiva del local en la web de SENTIMIX." width="1800" height="1147" fetchpriority="high"></div>' +
+      '<div class="sx-paper"><img src="' + IMG + 'plano.webp" alt="Plano original del local con las cinco salas, recepción y almacén." width="817" height="781"><span>Plano original</span></div>' +
+      "<figcaption>Detrás, la web hecha después del proyecto; delante, el plano de la memoria.</figcaption></figure>" +
       "</div>" +
-      '<figure class="sxh__fig"><img src="' + D.heroImg[0] + '" alt="' + esc(D.heroImg[1]) + '" width="1400" height="933" fetchpriority="high">' +
-      '<span class="sxh__v" lang="ja" aria-hidden="true">五感</span>' +
-      "<figcaption>" + esc(D.heroImg[2]) + "</figcaption></figure>" +
-      '<dl class="sxh__meta">' + meta.map(function (m) { return "<div><dt>" + esc(m[0]) + "</dt><dd>" + esc(m[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      "</header>";
+      '<div class="cx-min"><div><h2>Qué es</h2><p>Un espacio inmersivo con cinco salas, una por sentido, pensado para excursiones de Secundaria y Bachillerato y para público general.</p></div>' +
+      "<div><h2>Qué hicimos</h2><p>Del problema al modelo de negocio: personas, propuesta de valor, priorización de ideas, recorridos, blueprint, prototipo y plan financiero.</p></div>" +
+      "<div><h2>Qué demuestra</h2><p>Diseñar a la vez para quien contrata y para quien vive la experiencia, y comprobar si los números sostienen la idea.</p></div></div>" +
+      '<dl class="cx-meta">' + D.meta.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      "</div></header>";
   }
   function nav() {
-    return '<nav class="sx-nav" aria-label="Bloques del caso"><div class="wrap"><ol>' +
-      D.chapters.map(function (c) { return '<li><a href="#' + c[0] + '" data-scroll="' + c[0] + '" data-c="' + c[0] + '"><span></span>' + esc(c[1]) + "</a></li>"; }).join("") +
-      "</ol></div></nav>";
+    return '<nav class="cx-nav" aria-label="Capítulos del caso"><div class="wrap"><ol>' + D.chapters.map(function (c, i) { return '<li><a href="#' + c[0] + '" data-scroll="' + c[0] + '" data-c="' + c[0] + '"><span>' + String(i + 1).padStart(2, "0") + "</span>" + esc(c[1]) + "</a></li>"; }).join("") + "</ol></div></nav>";
   }
 
-  /* ---------- 01 El concepto ---------- */
-  function concepto() {
-    var R = D.reto, S = D.senses;
-    var top =
-      '<div class="sxc">' +
-      '<div class="sxc__l"><p class="sxc__lead">' + esc(R.lead) + "</p>" +
-      '<ol class="sx-hyp">' + R.items.map(function (h) { return '<li title="' + esc(h[1]) + '"><b>' + esc(h[0]) + "</b></li>"; }).join("") + "</ol>" +
-      '<p class="sxc__orig">Lema original del proyecto: <i>«El mundo al alcance de todos»</i>.</p></div>' +
-      '<blockquote class="sxc__q"><p>' + esc(R.question) + "</p><footer>Pregunta de diseño</footer></blockquote>" +
-      "</div>";
-    var sen = S ? band("sxSentidos", "dark",
-      '<div class="sen__head"><h3 class="sxs sxs--light">Una sala por sentido</h3><p>' + esc(S.lead) + "</p></div>" +
-      '<div class="sen__tabs" role="tablist" aria-label="Sentidos">' + S.list.map(function (s, i) { return '<button type="button" role="tab" id="sxSt' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' aria-controls="sxSen"><span lang="ja" aria-hidden="true">' + s.kanji + "</span>" + esc(s.n) + "</button>"; }).join("") + "</div>" +
-      '<div class="sen__body">' +
-      '<div class="sen__panel" id="sxSen" role="tabpanel" aria-labelledby="sxSt0"></div>' +
-      '<figure class="sen__plan"><div class="sen__planbox"><img src="' + S.plan.img + '" alt="' + esc(S.plan.alt) + '" width="817" height="781">' +
-      S.list.map(function (s, i) { var z = s.zone; return '<button type="button" class="sen__z" data-s="' + i + '" style="left:' + z[0] + "%;top:" + z[1] + "%;width:" + z[2] + "%;height:" + z[3] + '%" aria-label="Zona de ' + esc(s.n.toLowerCase()) + ' en el plano" tabindex="-1"></button>'; }).join("") +
-      "</div><figcaption>Plano original. Pulsa una zona.</figcaption></figure>" +
-      "</div>" +
-      '<p class="sx-note sx-note--light">' + esc(S.note) + " " + esc(S.gap) + "</p>") : "";
-    var St = D.me && D.me.strategy;
+  /* ---------- 01 Reto ---------- */
+  function reto() {
+    var R = D.reto, St = D.me && D.me.strategy;
+    var short = ["clases densas que cuestan de seguir", "faltan salidas que unan juego y aprendizaje", "por precio, horarios o edad", "gafas y pantallas que dejan a cada uno solo"];
+    var ys = [37, 112, 188, 263];
     var strat = St ? more("Misión, visión, valores y objetivos SMART",
       '<div class="sx-strat"><div><p class="sx-strat__k">Visión</p><p class="sx-strat__q">«' + esc(St.vision) + '»</p><p class="sx-strat__k">Misión</p><p class="sx-strat__q">«' + esc(St.mission) + '»</p><p class="sx-strat__k">Valores</p><p>' + esc(St.values) + "</p></div>" +
       '<dl class="sx-smart">' + St.smart.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
-      '<p class="sx-note">Objetivos planteados en el proyecto académico para un lanzamiento hipotético en 2025. No se llegaron a ejecutar.</p>', "sx-more--strat") : "";
-    return block("sxConcepto", "01", "El concepto", null, "ivory", top + strat) + sen;
+      '<p class="cx-note">Objetivos planteados para un lanzamiento hipotético en 2025. No se llegaron a ejecutar.</p>', "sx-more--strat") : "";
+    return sec("sxReto", "01", "Acercar otras culturas sin salir de Madrid", "Partimos de cuatro hipótesis sobre el aula y el ocio cultural. Todas apuntaban a lo mismo: conocer otro país debía vivirse en grupo, no verse en una diapositiva.", "",
+      '<div class="flowin"><ul class="flowin__ch" aria-label="Hipótesis de partida">' + R.items.map(function (h, i) { return '<li style="--i:' + i + '" title="' + esc(h[1]) + '"><b>' + esc(h[0]) + "</b><span>" + esc(short[i]) + "</span></li>"; }).join("") + "</ul>" +
+      '<svg class="flowin__lines" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true">' + ys.map(function (y) { return '<path d="M0,' + y + " C60," + y + ' 60,150 120,150"/>'; }).join("") + "</svg>" +
+      '<div class="flowin__to sx-q"><p class="cx-k">Pregunta de diseño</p><p class="sx-q__t">' + esc(R.question) + '</p><p class="sx-q__s">Lema del proyecto: <i>«El mundo al alcance de todos»</i></p></div></div>' +
+      strat +
+      orig([m("22", "Listado de insights por perfil", 21)]));
   }
 
-  /* ---------- 02 Diseño del servicio ---------- */
-  function procStrip() {
-    var P = D.process;
-    return '<ol class="sx-proc" aria-label="Proceso de diseño">' + P.steps.map(function (s, i) {
-      return '<li class="sx-proc__s"><span class="sx-proc__n">' + (i + 1) + "</span><h3>" + esc(s.t) + "</h3></li>";
-    }).join("") + "</ol>" +
-      more("Qué se hizo en cada fase", '<ol class="sx-plain sx-plain--n">' + P.steps.map(function (s) { return "<li><b>" + esc(s.t) + ".</b> " + esc(s.d) + (s.tools && s.tools.length ? ' <span class="sx-proc__tools">' + s.tools.map(esc).join(" · ") + "</span>" : "") + "</li>"; }).join("") + "</ol>" + (P.note ? '<p class="sx-note">' + esc(P.note) + "</p>" : ""));
+  /* ---------- 02 Cliente y usuario ---------- */
+  function personas() {
+    var U = D.cu, P = D.personas;
+    function col(k, r, a) { return '<div class="actor actor--' + k + '"><p class="actor__r">' + esc(r) + "</p><h3>" + esc(a[0]) + "</h3><ul>" + li(a[1]) + "</ul></div>"; }
+    var pers = P && P.list.length ? '<div class="sx-pers"><p class="cx-k">Personas conceptuales</p><div class="seg" role="tablist" aria-label="Personas conceptuales">' +
+      P.list.map(function (x, i) { return '<button type="button" role="tab" id="sxPt' + i + '" aria-controls="sxPp" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ">" + esc(x.name) + " · " + esc(x.tag.toLowerCase()) + "</button>"; }).join("") +
+      '</div><div class="sx-pers__panel" id="sxPp" role="tabpanel" aria-labelledby="sxPt0"></div><p class="cx-note">' + esc(P.note) + "</p></div>" : "";
+    return sec("sxPersonas", "02", "Quien contrata no es quien lo vive", "El centro educativo busca, reserva y organiza; el alumnado de 12 a 18 años recorre las salas. Diseñamos el servicio para los dos a la vez.", "paper",
+      '<div class="tri">' + col("adm", "Cliente · contrata", U.client) +
+      '<div class="tri__mid" aria-hidden="true"><svg viewBox="0 0 200 220"><circle cx="100" cy="110" r="46"/><text x="100" y="114">SENTIMIX</text>' +
+      '<path d="M54,110 H6"/><path d="M146,110 H194"/>' +
+      '<text class="lbl" x="30" y="100">contrata</text><text class="lbl" x="170" y="100">vive</text></svg></div>' +
+      col("vec", "Usuario final · vive la experiencia", U.user) + "</div>" +
+      pers +
+      orig([m("07", "Cliente objetivo y persona del profesor", 6), f("fig-canales.webp", "Servicio diseñado para el cliente", "Figura 1 de la memoria")]));
   }
-  function pCliente() {
-    var P = D.personas, U = D.cu;
-    return '<div class="sx-cu">' +
-      '<div class="sx-cu__col"><p class="sx-cu__k">Cliente · contrata</p><h4>' + esc(U.client[0]) + "</h4><ul>" + li(U.client[1]) + "</ul></div>" +
-      '<div class="sx-cu__mid" aria-hidden="true"><i></i></div>' +
-      '<div class="sx-cu__col"><p class="sx-cu__k">Usuario final · vive la experiencia</p><h4>' + esc(U.user[0]) + "</h4><ul>" + li(U.user[1]) + "</ul></div>" +
-      "</div>" +
-      (P && P.list.length ? '<div class="sx-pers"><div class="sx-pers__tabs" role="tablist" aria-label="Personas conceptuales">' +
-        P.list.map(function (x, i) { return '<button type="button" role="tab" id="sxPt' + i + '" aria-controls="sxPp" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + "><b>" + esc(x.name) + "</b><span>" + esc(x.tag) + "</span></button>"; }).join("") +
-        '</div><div class="sx-pers__panel" id="sxPp" role="tabpanel" aria-labelledby="sxPt0"></div><p class="sx-note">' + esc(P.note) + "</p></div>" : "");
-  }
-  function pValor() {
+
+  /* ---------- 03 Propuesta de valor ---------- */
+  function valor() {
     var V = D.vpc; if (!V) return "";
     function col(key, title, cls) {
       return '<div class="vpc__b vpc__b--' + cls + '"><h4>' + title + "</h4><ul>" + V[key].map(function (x, i) {
         return '<li><button type="button" aria-pressed="false" data-v="' + cls + i + '"' + (x[1] ? ' data-links="' + esc(x[1].join(" ")) + '"' : "") + ">" + esc(x[0]) + "</button></li>";
       }).join("") + "</ul></div>";
     }
-    return '<p class="sxd__intro">' + esc(V.lead) + "</p>" +
+    return sec("sxValor", "03", "Lo que necesitan frente a lo que ofrecemos", V.lead, "",
       '<div class="vpc" id="sxVpc">' +
       '<div class="vpc__map"><p class="vpc__t">Mapa de valor</p>' + col("products", "Productos y servicios", "ps") + col("relievers", "Aliviadores de frustraciones", "pr") + col("creators", "Creadores de alegrías", "gc") + "</div>" +
       '<div class="vpc__fit" aria-hidden="true"></div>' +
       '<div class="vpc__prof"><p class="vpc__t">Perfil · ' + esc(V.profile) + "</p>" + col("jobs", "Trabajos del cliente", "cj") + col("pains", "Frustraciones", "pa") + col("gains", "Alegrías", "ga") + "</div>" +
       "</div>" +
-      '<p class="vpc__hint" id="sxVpcHint" aria-live="polite">' + esc(V.hint) + "</p>";
-  }
-  function pJourney() {
-    var J = D.cjm; if (!J) return "";
-    return '<p class="sxd__intro">' + esc(J.lead) + "</p>" +
-      '<div class="sx-seg" role="tablist" aria-label="Recorrido">' + J.maps.map(function (m, i) { return '<button type="button" role="tab" id="sxJt' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' aria-controls="sxCjm">' + esc(m.tab) + "</button>"; }).join("") + "</div>" +
-      '<div class="cjm2" id="sxCjm" role="tabpanel" aria-labelledby="sxJt0"></div>' +
-      '<ul class="sx-take">' + li(J.takeaways) + "</ul>" +
-      '<p class="sx-note">' + esc(J.note) + ' <span id="sxCjmImg"></span></p>';
-  }
-  function cjmPanel(m) {
-    var R = D.cjm.rows.filter(function (r) { return r[0] !== "act"; });
-    return '<p class="cjm2__who">' + esc(m.who) + "</p>" +
-      '<ol class="cjm2">' + m.stages.map(function (s, i) {
-        return '<li class="cjm2__st"><h3><span>' + (i + 1) + "</span>" + esc(s.t) + "</h3><dl>" +
-          R.map(function (r) { var v = s[r[0]]; return '<div class="cjm2__r cjm2__r--' + r[0] + '"><dt>' + esc(r[1]) + "</dt><dd>" + (Array.isArray(v) ? v.map(function (t) { return '<span class="cjm2__tp">' + esc(t) + "</span>"; }).join("") : esc(v)) + "</dd></div>"; }).join("") +
-          "</dl></li>";
-      }).join("") + "</ol>";
-  }
-  function pBlueprint() {
-    var B = D.blueprint; if (!B) return "";
-    var bp = '<div class="bp2" role="table" aria-label="Service Blueprint resumido">' +
-      '<div class="bp2__r bp2__r--h" role="row"><span role="columnheader"><span class="sr">Capa</span></span>' + B.phases.map(function (p) { return '<span role="columnheader">' + esc(p) + "</span>"; }).join("") + "</div>" +
-      B.rows.map(function (r, k) { return '<div class="bp2__r' + (k === 2 ? " bp2__r--line" : k === 3 ? " bp2__r--vis" : "") + '" role="row"><span role="rowheader" class="bp2__l">' + esc(r[0]) + "</span>" + r[1].map(function (c, i) { return '<span role="cell" data-l="' + esc(B.phases[i]) + '">' + esc(c) + "</span>"; }).join("") + "</div>"; }).join("") +
-      "</div>";
-    return '<p class="sxd__intro">' + esc(B.text) + '</p>' +
-      '<figure class="sx-bpimg">' + zimg(B.img, "", "<span>Ampliar</span>") + "</figure>" +
-      more("Ver el blueprint resumido por fases", bp);
-  }
-  function diseno() {
-    var tabs = [["Cliente y usuario", pCliente()], ["Propuesta de valor", pValor()], ["Customer Journeys", pJourney()], ["Service Blueprint", pBlueprint()]];
-    return block("sxDiseno", "02", "Diseño del servicio", D.process.lead, "ivory",
-      procStrip() +
-      '<div class="sxd">' +
-      '<div class="sxd__tabs" role="tablist" aria-label="Herramientas de diseño del servicio">' + tabs.map(function (t, i) { return '<button type="button" role="tab" id="sxDt' + i + '" aria-controls="sxDp' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + '><span>' + String(i + 1).padStart(2, "0") + "</span>" + esc(t[0]) + "</button>"; }).join("") + "</div>" +
-      tabs.map(function (t, i) { return '<div class="sxd__panel" role="tabpanel" id="sxDp' + i + '" aria-labelledby="sxDt' + i + '"' + (i ? " hidden" : "") + ">" + t[1] + "</div>"; }).join("") +
-      "</div>");
+      '<p class="vpc__hint" id="sxVpcHint" aria-live="polite">' + esc(V.hint) + "</p>" +
+      orig([m("13", "Lienzo de propuesta de valor", 12), f("fig-vpc.webp", "Plantilla de propuesta de valor", "Figura 2 de la memoria")]));
   }
 
-  /* ---------- 03 Decisiones y priorización ---------- */
-  function decisiones() {
-    var M = D.matrix;
-    return block("sxMatriz", "03", "Decisiones y priorización", M.lead, "sand",
+  /* ---------- 04 Ideas y priorización ---------- */
+  function ideas() {
+    var M = D.matrix, P = D.process;
+    return sec("sxIdeas", "04", "De muchas ideas a las que merecían la pena", "Seguimos Design Thinking en siete fases. Generamos ideas para cada perfil y las puntuamos de 1 a 5 en facilidad y en valor para el usuario.", "paper",
+      '<ol class="steps sx-steps" aria-label="Fases del proceso">' + li(P.steps.map(function (s) { return s.t; })) + "</ol>" +
+      more("Qué se hizo en cada fase", '<ol class="sx-plain sx-plain--n">' + P.steps.map(function (s) { return "<li><b>" + esc(s.t) + ".</b> " + esc(s.d) + (s.tools && s.tools.length ? ' <span class="sx-tools">' + s.tools.map(esc).join(" · ") + "</span>" : "") + "</li>"; }).join("") + "</ol>") +
+      '<h3 class="cx-h3">Matriz de facilidad y valor</h3><p class="cx-p">' + esc(M.lead) + "</p>" +
       '<div class="pm">' +
       '<div class="pm__chart"><div class="pm__plot" role="group" aria-label="Matriz de facilidad y valor. Eje horizontal: facilidad de implementación de 1 a 5. Eje vertical: valor para el usuario de 1 a 5.">' +
       '<div class="pm__zone" aria-hidden="true"><span>Alto valor y más fácil</span></div>' +
@@ -173,11 +142,84 @@
       }).join("") + "</ol>" +
       '<p class="pm__key"><span class="pm__dot is-top" aria-hidden="true"></span> Valor ≥ 4 y facilidad ≥ 3 <span class="pm__dot" aria-hidden="true"></span> Resto</p></div>' +
       "</div>" +
-      more("Cómo leer la matriz", '<div class="sx-two">' + M.reading.map(function (r) { return '<div><h3 class="sxs">' + esc(r[0]) + '</h3><p class="sx-p">' + esc(r[1]) + "</p></div>"; }).join("") + "</div>") +
-      '<p class="sx-note">' + esc(M.note) + "</p>");
+      more("Cómo leer la matriz", '<div class="cx-two">' + M.reading.map(function (r) { return '<div><h4 class="sxs">' + esc(r[0]) + '</h4><p class="cx-p">' + esc(r[1]) + "</p></div>"; }).join("") + "</div>") +
+      '<p class="cx-note">' + esc(M.note) + "</p>" +
+      orig([m("27", "Tablas de priorización: motivación y discapacidad", 26), m("28", "Tabla de priorización: edad", 27)]));
   }
 
-  /* ---------- 04 Estrategia y viabilidad económica ---------- */
+  /* ---------- 05 Recorrido: CJM y Service Blueprint ---------- */
+  function recorrido() {
+    var J = D.cjm, B = D.blueprint;
+    var lane = ["t", "u", "t", "b", "b"], lines = { 1: "Línea de interacción", 2: "Línea de visibilidad", 3: "Línea de interacción interna" };
+    var bp = '<div class="bp sx-bp" tabindex="0" role="region" aria-label="Service Blueprint"><div class="bp__grid">' +
+      '<div class="sx-bp__ph"></div>' + B.phases.map(function (p, i) { return '<div class="sx-bp__ph"><span>' + (i + 1) + "</span>" + esc(p) + "</div>"; }).join("") +
+      B.rows.map(function (r, k) {
+        return (lines[k] ? '<div class="bp__line' + (k === 2 ? " bp__line--v" : "") + '">' + lines[k] + "</div>" : "") +
+          '<div class="bp__lane bp__lane--' + lane[k] + '">' + esc(r[0]) + "</div>" + r[1].map(function (c) { return '<div class="bp__c bp__c--' + lane[k] + '">' + esc(c) + "</div>"; }).join("");
+      }).join("") + "</div></div>";
+    return sec("sxRecorrido", "05", "Antes, durante y después de la visita", J.lead, "",
+      '<div class="cjm sx-cjm"><div class="seg" role="tablist" aria-label="Recorrido">' + J.maps.map(function (x, i) { return '<button type="button" role="tab" id="sxJt' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' aria-controls="sxCjm">' + esc(x.tab) + "</button>"; }).join("") + "</div>" +
+      '<p class="cjm__who" id="sxCjmWho"></p><div class="cjm__scroll" tabindex="0" role="region" aria-label="Customer Journey Map"><div class="cjm__grid sx-cjm__grid" id="sxCjm" role="tabpanel" aria-labelledby="sxJt0"></div></div>' +
+      '<ul class="sx-take">' + li(J.takeaways) + "</ul>" +
+      '<p class="cx-note">' + esc(J.note) + "</p></div>" +
+      '<h3 class="cx-h3">Service Blueprint</h3><p class="cx-p">' + esc(B.text) + "</p>" + bp +
+      '<p class="cx-note">Reconstruido a partir del blueprint original del equipo. ' + zoomBtn(B.img, "Ampliar el original") + "</p>" +
+      orig([m("29", "Customer Journey Map del profesor", 28), f("cjm-estudiantes.webp", "Customer Journey Map de los estudiantes", "Figura de la memoria"), m("31", "Service Blueprint", 30)]));
+  }
+
+  /* ---------- 06 Cinco sentidos ---------- */
+  var REF = {
+    "Vista": ["ref-vista.webp", "Sala de cine con butacas frente a una pantalla que muestra un monumento de Roma."],
+    "Oído": ["ref-oido.webp", "Sala vacía con tres altavoces en la pared."],
+    "Olfato": ["ref-olfato.webp", "Cajas transparentes con muestras de flores, especias y pan."],
+    "Tacto": ["ref-tacto.webp", "Exposición de vasijas y objetos de artesanía."],
+    "Gusto": ["ref-gusto.webp", "Mano tomando un trozo de queso junto a copas de vino."],
+  };
+  function sentidos() {
+    var S = D.senses; if (!S) return "";
+    return sec("sxSentidos", "06", "Una sala por sentido", S.lead, "night",
+      '<div class="sen__top"><div class="sen__tabs" role="tablist" aria-label="Sentidos">' + S.list.map(function (s, i) { return '<button type="button" role="tab" id="sxSt' + i + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : "") + ' aria-controls="sxSen"><span lang="ja" aria-hidden="true">' + s.kanji + "</span>" + esc(s.n) + "</button>"; }).join("") + "</div>" +
+      '<div class="sx-seg sx-seg--sm sx-seg--dark" role="group" aria-label="Qué imagen ver"><button type="button" aria-pressed="true" data-img="ref">Imagen de la memoria</button><button type="button" aria-pressed="false" data-img="rec">Recreación</button></div></div>' +
+      '<div class="sen__body">' +
+      '<div class="sen__panel" id="sxSen" role="tabpanel" aria-labelledby="sxSt0"></div>' +
+      '<figure class="sen__plan"><div class="sen__planbox"><img src="' + S.plan.img + '" alt="' + esc(S.plan.alt) + '" width="817" height="781">' +
+      S.list.map(function (s, i) { var z = s.zone; return '<button type="button" class="sen__z" data-s="' + i + '" style="left:' + z[0] + "%;top:" + z[1] + "%;width:" + z[2] + "%;height:" + z[3] + '%" aria-label="Zona de ' + esc(s.n.toLowerCase()) + ' en el plano" tabindex="-1"></button>'; }).join("") +
+      "</div><figcaption>Plano original. Pulsa una zona.</figcaption></figure>" +
+      "</div>" +
+      '<p class="cx-note cx-note--night">Las imágenes de la memoria son referencias de ambientación, no fotos de SENTIMIX. Las recreaciones se hicieron para el portfolio. ' + esc(S.gap) + "</p>" +
+      orig([m("32", "Prototipo: la sala de la vista", 31), f("maqueta-2d.webp", "Maqueta 2D vista desde arriba", "Prototipo del equipo"), f("maqueta-3d.webp", "Maqueta 3D del local", "Prototipo del equipo")], true));
+  }
+
+  /* ---------- 07 Pruébala aquí ---------- */
+  var TOUR = [["model", "Maqueta 3D", "Gírala y acércate"], ["r1", "Sala de la vista", "Japón desde un tren"], ["r2", "Sala del oído", "Sonidos del país"], ["r3", "Sala del olfato", "Adivina el aroma"], ["r4", "Sala del tacto", "Materiales y texturas"], ["r5", "Sala del gusto", "Sabores de Japón"], ["entradas", "Organizar una visita", "Cálculo orientativo"]];
+  function prueba() {
+    var V = D.video, P = D.prototype, W = D.web;
+    return sec("sxPrueba", "07", "Pruébala aquí", "Del prototipo del equipo a una web que se puede recorrer. La web es una extensión posterior al proyecto académico, hecha con ayuda de IA para este portfolio.", "night",
+      '<div class="sx-proto">' +
+      '<div class="sx-proto__txt"><p class="cx-k">El prototipo del proyecto</p><p>' + esc(V.text) + "</p>" + more("Cómo se evaluó", '<p class="cx-p">' + esc(P.eval) + "</p>", "sx-more--dark") + "</div>" +
+      '<div class="sx-vid__f" id="sxVid"><img src="' + V.poster + '" alt="" loading="lazy">' +
+      '<button type="button" class="sx-vid__play" id="sxVidPlay" data-id="' + V.id + '"><span aria-hidden="true">▶</span> Ver el vídeo del prototipo</button>' +
+      '<p class="sx-vid__h">Se carga desde YouTube al pulsar · <a href="https://www.youtube.com/watch?v=' + V.id + '" target="_blank" rel="noopener">Abrir en YouTube ↗</a></p></div>' +
+      "</div>" +
+      '<div class="sx-live">' +
+      '<div class="bz bz--live" id="sxBz"><div class="bz__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>' + esc(W.title) + '</span><button type="button" class="bz__max" id="sxMax" aria-pressed="false">Ampliar</button></div>' +
+      '<div class="bz__view" id="sxView"><img src="' + IMG + 'web-maqueta.webp" alt="" width="1800" height="1147"><button type="button" class="btn btn--small bz__load" id="sxLoad">Cargar la web aquí</button></div></div>' +
+      '<div class="lab__tour"><p class="cx-k">Ir directamente a</p><div class="tour" role="group" aria-label="Partes de la web">' + TOUR.map(function (t) { return '<button type="button" data-go="' + t[0] + '"><b>' + esc(t[1]) + "</b><span>" + esc(t[2]) + "</span></button>"; }).join("") + "</div>" +
+      '<p class="lab__links"><a href="' + W.url + '" target="_blank" rel="noopener">Abrir la web en otra pestaña <span aria-hidden="true">↗</span></a></p></div>' +
+      "</div>" +
+      '<p class="cx-note cx-note--night">' + esc(W.note) + "</p>");
+  }
+
+  /* ---------- 08 Modelo de negocio ---------- */
+  function negocio() {
+    var B = D.bmc; if (!B) return "";
+    return sec("sxNegocio", "08", "Los centros, clientes y socios a la vez", B.lead, "",
+      '<div class="cbmc sx-cbmc">' + B.blocks.map(function (b) { return '<div class="cbmc__b cbmc__b--' + b[0] + '"><b>' + esc(b[1]) + "</b><ul>" + li(b[2].slice(0, 3)) + "</ul></div>"; }).join("") + "</div>" +
+      '<p class="cx-note">Resumen de los nueve bloques. ' + zoomBtn(B.img, "Ver el canvas completo") + "</p>" +
+      orig([m("37", "Construcción del Business Model Canvas", 36), f("canvas.webp", "Canvas del modelo de negocio", "Figura 13 de la memoria")]));
+  }
+
+  /* ---------- 09 Viabilidad ---------- */
   function finanzas() {
     var F = D.fin; if (!F) return "";
     var K = calcFin(F), Y = F.years, i26 = 1;
@@ -201,13 +243,12 @@
       chart({ cats: Y, stack: true, series: [{ n: "Operativos", c: C[0], v: K.op }, { n: "Inversión inicial", c: C[3], v: K.inv }, { n: "«Impuestos» del 21 %", c: C[1], v: K.tax }, { n: "Devolución del préstamo", c: C[2], v: K.fin }], label: "Gastos por naturaleza de 2025 a 2030", step: 100000, h: 380 }) + "</div>" +
       '<div class="fx-chart" data-chart><h3>Principales costes operativos</h3><p>Año 2026. Total: ' + eur(K.op[i26]) + ".</p>" + hbars(costRows, C[0], "Costes operativos de 2026") + "</div>" +
       "</div>" +
-      '<div class="fx-roi"><div><h3 class="sxs">El «ROI» de la memoria</h3><p class="sx-p">Se calcula como (ingresos − gastos) ÷ gastos. ' + (check ? "Recalculado, coincide en los seis años." : "Recalculado, hay diferencias.") + " Es un margen sobre costes, no el retorno de una inversión.</p></div>" +
+      '<div class="fx-roi"><div><h3 class="sxs">El «ROI» de la memoria</h3><p class="cx-p">Se calcula como (ingresos − gastos) ÷ gastos. ' + (check ? "Recalculado, coincide en los seis años." : "Recalculado, hay diferencias.") + " Es un margen sobre costes, no el retorno de una inversión.</p></div>" +
       '<ol class="fx-roi__y">' + Y.map(function (y, i) { return '<li class="' + (F.roi[i] < 0 ? "is-neg" : "") + '"><b>' + y + "</b><span>" + num(F.roi[i], 2) + " %</span></li>"; }).join("") + "</ol></div>" +
-      '<h3 class="sxs sxs--sp">Las incoherencias, una a una</h3><p class="sx-p">' + esc(F.assumptions) + "</p>" +
+      '<h3 class="sxs sxs--sp">Las incoherencias, una a una</h3><p class="cx-p">' + esc(F.assumptions) + "</p>" +
       '<ol class="fx-issues">' + F.issues.map(function (x) { return "<li><b>" + esc(x[0]) + ".</b> " + esc(x[1]) + "</li>"; }).join("") + "</ol>" +
       '<h3 class="sxs sxs--sp">Tabla completa 2025–2030</h3>' + table(F);
-    return '<div class="fx" id="sxViabilidad">' +
-      '<h3 class="sxs sxs--big">Viabilidad económica</h3><p class="fx__lead">' + esc(F.lead) + "</p>" +
+    return '<div class="fx" id="sxViabilidadIn">' +
       '<div class="fx__top">' +
       '<dl class="fx-kpis">' + kpis.map(function (k) { return "<div><dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "<small>" + esc(k[2]) + "</small></dd></div>"; }).join("") + "</dl>" +
       '<div class="fx-chart fx-chart--wide" data-chart id="sxRes"><div class="fx-chart__h"><div><h4>Resultado previsto</h4><p id="sxResP"></p></div>' +
@@ -217,13 +258,13 @@
       '<div class="fx-flags"><h4>' + F.issues.length + " incoherencias detectadas al revisar las cifras</h4>" +
       "<ol>" + F.issues.map(function (x) { return "<li>" + esc(x[0]) + "</li>"; }).join("") + "</ol></div>" +
       more("Ver el análisis completo: gráficos, ROI y tabla", charts) +
-      '<p class="sx-note">Cifras de las tablas 1 a 5 de la memoria; totales, acumulado y vista «solo operativo» son cálculos propios. Estimaciones académicas, no resultados.</p>' +
+      '<p class="cx-note">Cifras de las tablas 1 a 5 de la memoria; totales, acumulado y vista «solo operativo» son cálculos propios. Estimaciones académicas, no resultados.</p>' +
       "</div>";
   }
   function simulador() {
     var S = D.sim; if (!S) return "";
-    return band("sxSimulador", "dark",
-      '<div class="vsim__head"><h3 class="sxs sxs--big sxs--light">Simulador de viabilidad</h3><p>' + esc(S.lead) + ' <span class="sx-who sx-who--ai">Añadido para el portfolio</span></p></div>' +
+    return '<div class="sx-dark" id="sxSimulador">' +
+      '<div class="vsim__head"><h3 class="sxs sxs--big sxs--light">Simulador de viabilidad</h3><p>' + esc(S.lead) + "</p></div>" +
       '<div class="vsim" id="sxSim">' +
       '<form class="vsim__in" novalidate>' +
       '<div class="vsim__act" role="group" aria-label="Escenarios de la memoria"><span class="vsim__k">Escenarios de la memoria</span>' + S.scenarios.map(function (s, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-sc="' + i + '">' + esc(s.n) + "</button>"; }).join("") + "</div>" +
@@ -237,64 +278,31 @@
       '<div class="vsim__out" id="vsOut" aria-live="polite"></div>' +
       "</div>" +
       (S.insight ? '<p class="vsim__insight">' + esc(S.insight) + "</p>" : "") +
-      more("Cómo se calcula", '<p class="sx-p">' + esc(S.method) + "</p>", "sx-more--dark") +
-      '<p class="sx-note sx-note--light">' + esc(S.note) + "</p>");
+      more("Cómo se calcula", '<p class="cx-p">' + esc(S.method) + "</p>", "sx-more--dark") +
+      '<p class="cx-note cx-note--night">' + esc(S.note) + "</p></div>";
   }
-  function estrategia() {
-    var B = D.bmc;
-    var bmc = B ? '<div class="sbmc__wrap"><div class="sbmc__h"><h3 class="sxs sxs--big">Modelo de negocio</h3><p>' + esc(B.lead) + " " + zoomBtn(B.img, "Ver el Canvas original") + "</p></div>" +
-      '<div class="sbmc">' + B.blocks.map(function (b) { return '<section class="sbmc__b sbmc__b--' + b[0] + '"><h4>' + esc(b[1]) + "</h4><ul>" + li(b[2].slice(0, 3)) + "</ul></section>"; }).join("") + "</div></div>" : "";
-    return block("sxEstrategia", "04", "Estrategia y viabilidad económica", null, "ivory", bmc + finanzas()) + simulador();
-  }
-
-  /* ---------- 05 La experiencia digital ---------- */
-  function experiencia() {
-    var V = D.video, P = D.prototype, W = D.web;
-    var idea =
-      '<div class="sxw__step sxw__step--idea">' +
-      '<div class="sxw__lab"><span class="sxw__k">La idea</span><h3>Prototipo del proyecto académico</h3><p>' + esc(V.text) + "</p></div>" +
-      '<div class="sxw__idea">' +
-      '<div class="sx-vid__f" id="sxVid"><img src="' + V.poster + '" alt="" loading="lazy">' +
-      '<button type="button" class="sx-vid__play" id="sxVidPlay" data-id="' + V.id + '"><span aria-hidden="true">▶</span> Ver el vídeo del prototipo</button>' +
-      '<p class="sx-vid__h">Se carga desde YouTube al pulsar · <a href="https://www.youtube.com/watch?v=' + V.id + '" target="_blank" rel="noopener">Abrir en YouTube ↗</a></p></div>' +
-      '<div class="sxw__thumbs">' + P.imgs.map(function (im) { return zimg(im, "sxw__th", "<span>" + esc(im[1]) + "</span>"); }).join("") + "</div>" +
-      "</div>" +
-      more("Cómo se evaluó el prototipo", '<p class="sx-p">' + esc(P.eval) + "</p>", "sx-more--dark") +
-      "</div>";
-    var S = W.shots;
-    var exp =
-      '<div class="sxw__step sxw__step--exp">' +
-      '<div class="sxw__lab"><span class="sxw__k">La experiencia</span><h3>' + esc(W.title) + "</h3><p>" + esc(W.text) + ' <span class="sx-who sx-who--ai">Extensión posterior con IA</span></p>' +
-      '<a class="sxw__cta" href="' + W.url + '" target="_blank" rel="noopener">Abrir la experiencia digital <span aria-hidden="true">↗</span></a></div>' +
-      '<div class="sxw__collage">' +
-      zimg(S[0], "sxw__c sxw__c--main", "<span>" + esc(S[0][1]) + "</span>") +
-      S.slice(1).map(function (s) { return zimg(s, "sxw__c", "<span>" + esc(s[1]) + "</span>"); }).join("") +
-      "</div>" +
-      '<p class="sx-note sx-note--light">' + esc(W.note) + "</p>" +
-      "</div>";
-    return block("sxWeb", "05", "La experiencia digital", null, "blue",
-      '<p class="sxw__title">De la idea a la experiencia</p>' + idea + '<div class="sxw__arrow" aria-hidden="true"></div>' + exp);
+  function viabilidad() {
+    return sec("sxViabilidad", "09", "¿Salen las cuentas?", D.fin.lead, "paper",
+      finanzas() + simulador() +
+      orig([m("38", "Plan financiero: tabla de ingresos", 37), m("39", "Tabla de gastos iniciales", 38), m("43", "Retorno de la inversión", 42)]));
   }
 
-  /* ---------- Cierre ---------- */
+  /* ---------- 10 Cierre ---------- */
   function cierre() {
     var X = D.close;
-    return '<section class="sxz" id="sxCierre" aria-labelledby="sxCierreH"><div class="wrap">' +
-      '<div class="sxz__grid"><div><h2 id="sxCierreH">Lo que demuestra el proyecto</h2><p class="sxz__lead">' + esc(X.lead) + "</p>" +
-      '<ul class="sx-chips" aria-label="Competencias">' + X.skills.map(function (s) { return '<li title="' + esc(s[1]) + '">' + esc(s[0]) + "</li>"; }).join("") + "</ul></div>" +
-      '<div class="sxz__cols"><div><h3 class="sxs">Limitaciones</h3><ul class="sx-plain">' + li(X.limits) + '</ul></div><div><h3 class="sxs">Cómo se validaría</h3><ul class="sx-plain">' + li(X.next) + "</ul></div></div></div>" +
-      "</div></section>";
+    return sec("sxCierre", "10", "Lo que demuestra el proyecto", X.lead, "",
+      '<div class="skills"><p class="cx-k">Competencias</p><dl>' + X.skills.map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
+      '<div class="cx-two"><div><p class="cx-k">Limitaciones</p><ul class="plain">' + li(X.limits) + '</ul></div><div><p class="cx-k">Cómo se validaría</p><ul class="plain">' + li(X.next) + "</ul></div></div>");
   }
 
   window.renderSXCase = function (p, nextHtml) {
     CH = [];
-    if (!document.getElementById("sxFont")) {
-      [["sxFont", "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"],
-       ["sxFontJa", "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=" + encodeURIComponent("五感視聴嗅触味") + "&display=swap"]].forEach(function (f) {
-        var l = document.createElement("link"); l.id = f[0]; l.rel = "stylesheet"; l.href = f[1]; document.head.appendChild(l);
-      });
+    if (!document.getElementById("sxFontJa")) {
+      var l = document.createElement("link"); l.id = "sxFontJa"; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&text=" + encodeURIComponent("五感視聴嗅触味") + "&display=swap";
+      document.head.appendChild(l);
     }
-    return '<div class="view sx"><article>' + hero() + nav() + concepto() + diseno() + decisiones() + estrategia() + experiencia() + cierre() + (nextHtml || "") + "</article></div>";
+    return '<div class="view sx"><article>' + hero() + nav() + reto() + personas() + valor() + ideas() + recorrido() + sentidos() + prueba() + negocio() + viabilidad() + cierre() + (nextHtml || "") + "</article></div>";
   };
 
   /* ---------- Gráficos SVG ---------- */
@@ -406,12 +414,9 @@
     sx.addEventListener("click", function (e) { var z = e.target.closest("[data-zoom-src]"); if (z) zoom(z.getAttribute("data-zoom-src"), z.getAttribute("data-zoom-alt")); });
 
     /* Capítulos: solo los que existen, numerados en orden */
-    all(sx, ".sx-nav a").forEach(function (a) { if (!sx.querySelector("#" + a.getAttribute("data-c"))) a.parentNode.remove(); });
-    var links = all(sx, ".sx-nav a");
+    all(sx, ".cx-nav a").forEach(function (a) { if (!sx.querySelector("#" + a.getAttribute("data-c"))) a.parentNode.remove(); });
+    var links = all(sx, ".cx-nav a");
     links.forEach(function (a, i) { a.querySelector("span").textContent = String(i + 1).padStart(2, "0"); });
-    /* Diseño del servicio: pestañas principales */
-    var dt = all(sx, ".sxd__tabs [role=tab]");
-    if (dt.length) tablist(dt, function (i) { all(sx, ".sxd__panel").forEach(function (p, j) { p.hidden = i !== j; }); });
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) {
         en.forEach(function (x) {
@@ -429,10 +434,10 @@
 
     /* Personas */
     var pp = sx.querySelector("#sxPp");
-    if (pp) tablist(all(sx, ".sx-pers__tabs [role=tab]"), function (i) {
+    if (pp) tablist(all(sx, ".sx-pers [role=tab]"), function (i) {
       var x = D.personas.list[i];
       pp.setAttribute("aria-labelledby", "sxPt" + i);
-      pp.innerHTML = '<div class="sx-pers__head"><p class="sx-cu__k">' + esc(x.role) + "</p><h4>" + esc(x.name) + "</h4><p>" + esc(x.bio) + "</p></div>" +
+      pp.innerHTML = '<div class="sx-pers__head"><p class="cx-k">' + esc(x.role) + "</p><h4>" + esc(x.name) + "</h4><p>" + esc(x.bio) + "</p></div>" +
         '<dl class="sx-pers__dl">' + x.rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
     })(0);
 
@@ -460,7 +465,7 @@
       var pickM = function (i) {
         var it = M.items[i];
         mb.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-i") === i)); });
-        det.innerHTML = '<p class="sx-cu__k">Facilidad ' + it.f + " de 5 · valor " + it.v + " de 5 · " + esc(it.who) + "</p><h3>" + esc(it.n) + "</h3><p>" + esc(it.d) + '</p><p class="pm__why">' + esc(it.why) + "</p>";
+        det.innerHTML = '<p class="cx-k">Facilidad ' + it.f + " de 5 · valor " + it.v + " de 5 · " + esc(it.who) + "</p><h3>" + esc(it.n) + "</h3><p>" + esc(it.d) + '</p><p class="pm__why">' + esc(it.why) + "</p>";
       };
       mb.forEach(function (b) { b.addEventListener("click", function () { pickM(+b.getAttribute("data-i")); }); });
       pickM(M.items.length - 1);
@@ -469,28 +474,38 @@
     /* Customer Journey Maps */
     var cj = sx.querySelector("#sxCjm");
     if (cj) {
-      var cimg = sx.querySelector("#sxCjmImg");
-      tablist(all(sx, ".sx-seg[role=tablist] [role=tab]"), function (k) {
-        var m = D.cjm.maps[k];
+      var cwho = sx.querySelector("#sxCjmWho"), CR = D.cjm.rows.filter(function (r) { return r[0] !== "act"; });
+      tablist(all(sx, ".sx-cjm [role=tab]"), function (k) {
+        var mp = D.cjm.maps[k];
         cj.setAttribute("aria-labelledby", "sxJt" + k);
-        cj.innerHTML = cjmPanel(m);
-        cimg.innerHTML = zoomBtn(m.img, "Ver el mapa original");
+        cwho.innerHTML = esc(mp.who) + " " + zoomBtn(mp.img, "Ver el mapa original");
+        cj.style.gridTemplateColumns = "8rem repeat(" + mp.stages.length + ", minmax(10rem, 1fr))";
+        cj.innerHTML = '<div class="cjm__lab">Momento</div>' + mp.stages.map(function (st, i) { return '<div class="cjm__m"><span>' + (i + 1) + "</span>" + esc(st.t) + "</div>"; }).join("") +
+          CR.map(function (r) {
+            return '<div class="cjm__lab">' + esc(r[1]) + "</div>" + mp.stages.map(function (st) {
+              var v = st[r[0]];
+              return '<div class="cjm__t sx-cjm__' + r[0] + '">' + (Array.isArray(v) ? v.map(function (t) { return '<span class="sx-tag">' + esc(t) + "</span>"; }).join("") : esc(v)) + "</div>";
+            }).join("");
+          }).join("");
       })(0);
     }
 
     /* Sentidos */
     var sp = sx.querySelector("#sxSen");
     if (sp) {
-      var SL = D.senses.list, zones = all(sx, ".sen__z");
+      var SL = D.senses.list, zones = all(sx, ".sen__z"), mode = "ref", curS = 0, ib = all(sx, "[data-img]");
       var pickS = tablist(all(sx, ".sen__tabs [role=tab]"), function (i) {
-        var s = SL[i];
+        var s = SL[i], r = REF[s.n], isRef = mode === "ref" && r; curS = i;
         sp.setAttribute("aria-labelledby", "sxSt" + i);
         zones.forEach(function (z, j) { z.classList.toggle("is-on", i === j); });
-        sp.innerHTML = '<figure class="sen__fig"><img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy"></figure>' +
+        sp.innerHTML = '<figure class="sen__fig' + (isRef ? " is-ref" : "") + '">' + (isRef
+            ? '<button type="button" class="sx-zi" data-zoom-src="' + IMG + r[0] + '" data-zoom-alt="' + esc(r[1]) + '"><img src="' + IMG + r[0] + '" alt="' + esc(r[1]) + '"></button><figcaption>Imagen de referencia incluida en la memoria</figcaption>'
+            : '<img src="' + s.img + '" alt="' + esc(s.alt) + '" loading="lazy"><figcaption>Recreación hecha para el portfolio</figcaption>') + "</figure>" +
           '<div class="sen__txt"><p class="sen__k"><span lang="ja" aria-hidden="true">' + s.kanji + "</span> Sala " + (i + 1) + " · " + esc(s.n) + "</p><h3>" + esc(s.t) + "</h3><p>" + esc(s.d) + '</p><p class="sen__x"><b>Japón.</b> ' + esc(s.jp) + "</p></div>";
       });
       pickS(0);
       zones.forEach(function (z) { z.addEventListener("click", function () { var i = +z.getAttribute("data-s"); pickS(i); }); });
+      ib.forEach(function (b) { b.addEventListener("click", function () { mode = b.getAttribute("data-img"); ib.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); pickS(curS); }); });
       /* Precarga suave de las imágenes de las salas */
       if ("requestIdleCallback" in window) requestIdleCallback(function () { SL.forEach(function (s) { var im = new Image(); im.src = s.img; }); });
     }
@@ -558,6 +573,37 @@
       sx.querySelector("#vsReset").addEventListener("click", function () { var s = S.scenarios[0]; setVals(s.v); extra = s.ex; pressSc(0); calc(); });
       form.addEventListener("submit", function (e) { e.preventDefault(); });
       calc();
+    }
+
+    /* Web experiencial en vivo (misma web que demos/sentimix, cargada al pulsar) */
+    var bz = sx.querySelector("#sxBz");
+    if (bz) {
+      var view = sx.querySelector("#sxView"), maxB = sx.querySelector("#sxMax"), frame = null, pending = null;
+      var fit = function () {
+        if (!frame) return; var w = view.clientWidth, base = bz.classList.contains("is-max") ? w : Math.max(1100, w), s = w / base;
+        frame.style.width = base + "px"; frame.style.height = (view.clientHeight / s) + "px"; frame.style.transform = s === 1 ? "" : "scale(" + s + ")";
+      };
+      var go = function (v) {
+        try {
+          var win = frame.contentWindow, d = frame.contentDocument; if (!d || !v) return;
+          var to = function (el) { if (el) win.scrollTo(0, el.getBoundingClientRect().top + win.scrollY - 70); };
+          if (v === "model") { var rs = d.getElementById("model-reset"); if (rs) rs.click(); to(d.getElementById("model")); }
+          else if (v.charAt(0) === "r") { var b = d.querySelector('.station-strip [data-room="' + v.slice(1) + '"]'); if (b) b.click(); to(d.getElementById("model")); }
+          else to(d.getElementById(v));
+        } catch (e) {}
+      };
+      var loadWeb = function (v) {
+        if (frame) { go(v); return; }
+        pending = v; frame = document.createElement("iframe"); frame.src = WEB; frame.title = "Web experiencial de SENTIMIX";
+        frame.addEventListener("load", function () { if (pending) setTimeout(function () { go(pending); pending = null; }, 300); });
+        view.innerHTML = ""; view.appendChild(frame); view.classList.add("is-live"); fit();
+      };
+      sx.querySelector("#sxLoad").addEventListener("click", function () { loadWeb(null); });
+      all(sx, ".tour [data-go]").forEach(function (b) { b.addEventListener("click", function () { all(sx, ".tour [data-go]").forEach(function (x) { x.classList.toggle("is-on", x === b); }); loadWeb(b.getAttribute("data-go")); }); });
+      var setMax = function (on) { bz.classList.toggle("is-max", on); maxB.setAttribute("aria-pressed", String(on)); maxB.textContent = on ? "Cerrar" : "Ampliar"; document.body.style.overflow = on ? "hidden" : ""; if (on && !frame) loadWeb(null); requestAnimationFrame(fit); };
+      maxB.addEventListener("click", function () { setMax(!bz.classList.contains("is-max")); });
+      bz.addEventListener("keydown", function (e) { if (e.key === "Escape" && bz.classList.contains("is-max")) { setMax(false); maxB.focus(); } });
+      window.addEventListener("resize", fit);
     }
 
     /* Vídeo con carga diferida */
